@@ -195,6 +195,17 @@
   .note{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 2px;font-family:var(--serif);font-size:1.12rem;line-height:1.4}
   .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-130px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;z-index:50;transition:transform .25s;max-width:90vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast{display:flex;align-items:center;gap:14px;pointer-events:none}
+  .toast.show{pointer-events:auto}
+  .toast button{flex:none;background:none;border:none;border-left:1px solid currentColor;margin:-6px 0;padding:6px 0 6px 14px;min-height:36px;color:inherit;font:inherit;font-weight:700;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+  .sheet:focus{outline:none}
+  #askSheet{z-index:30}
+  #askSheet .sheet{max-width:440px}
+  .ask-text{font-family:var(--serif);font-size:1.3rem;line-height:1.35;margin:0 0 10px}
+  .ask-actions{display:grid;gap:10px;margin-top:22px}
+  .ask-actions .btn{min-width:0}
+  .rf.invalid{border-bottom-color:var(--winetext,var(--wine))}
+  .field-err{color:var(--winetext,var(--wine));font-size:.8rem;line-height:1.4;margin:8px 2px 0}
   .hidden{display:none!important}
   .spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--ink2);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:8px}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -605,11 +616,12 @@
       <button type="button" data-tab="playlist">Playlist<sup id="cntPlay"></sup></button>
     </nav>
 
-    <form id="bookForm" autocomplete="off">
+    <form id="bookForm" autocomplete="off" novalidate>
       <!-- FICHA -->
       <section class="panel" data-panel="ficha">
         <div class="ruled">
-          <div class="rf"><label for="f_title">Título:</label><input id="f_title" required placeholder="obrigatório"></div>
+          <div class="rf"><label for="f_title">Título:</label><input id="f_title" required aria-required="true" aria-describedby="titleErr" placeholder="obrigatório"></div>
+          <p class="field-err hidden" id="titleErr">Falta o título. É o único campo obrigatório.</p>
           <div class="rf"><label for="f_subtitle">Subtítulo:</label><input id="f_subtitle"></div>
           <div class="rf"><label for="f_authors">Autor:</label><input id="f_authors" placeholder="separe com vírgula"></div>
           <div class="rf"><label for="f_publisher">Editora:</label><input id="f_publisher"></div>
@@ -824,7 +836,17 @@
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- Confirmações -->
+<div class="sheet-bg" id="askSheet">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="askTitle"></h2><button class="close" data-close>×</button></div>
+    <p class="ask-text" id="askText"></p>
+    <p class="hint hidden" id="askHint"></p>
+    <div class="ask-actions" id="askActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct" class="hidden"></button></div>
 
 <script src="html5-qrcode.min.js"></script>
 <script>
@@ -918,7 +940,16 @@ async function lookupISBN(isbn){
 /* ============ Utilidades gerais ============ */
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+function toast(msg, opts={}){
+  const t=$('#toast'), act=$('#toastAct');
+  $('#toastMsg').textContent=msg;
+  act.classList.toggle('hidden', !opts.action); act.textContent = opts.action||'';
+  act.onclick = opts.action ? ()=>{ t.classList.remove('show'); clearTimeout(t._h); act.onclick=null; opts.onAction(); } : null;
+  t.classList.add('show'); clearTimeout(t._h);
+  t._h=setTimeout(()=>{ t.classList.remove('show'); act.onclick=null; }, opts.ms || (opts.action ? 7000 : 2600));
+}
+const pl = (n, one, many) => `${n} ${n===1?one:many}`;
+const joinPt = a => a.length<2 ? a.join('') : a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function norm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
@@ -1015,11 +1046,103 @@ function coverHTML(b){
 }
 function progressOf(b){ const t=+b.pages||0, c=+b.currentPage||0; return t ? Math.max(0, Math.min(1, c/t)) : 0; }
 
-function openSheet(id){ $(id).classList.add('open'); $(id).querySelector('.sheet').scrollTop=0; document.body.style.overflow='hidden'; }
-function closeSheet(id){ $(id).classList.remove('open'); if(!document.querySelector('.sheet-bg.open')) document.body.style.overflow=''; if(id==='#scanSheet') stopScanner(); }
-document.querySelectorAll('.sheet-bg').forEach(bg=>{
-  bg.addEventListener('click', e=>{ if(e.target===bg || e.target.closest('[data-close]')) closeSheet('#'+bg.id); });
+/* Painéis: pilha, botão voltar do celular, Esc e foco */
+const sheetStack = [];
+const topSheet = () => sheetStack[sheetStack.length-1];
+const visible = el => !!(el && el.isConnected && el.getClientRects().length);
+function openSheet(id){
+  const bg = $(id), sh = bg.querySelector('.sheet');
+  if(!bg.classList.contains('open')){ bg._ret = document.activeElement; bg.classList.add('open'); }
+  const i = sheetStack.indexOf(id); if(i>=0) sheetStack.splice(i,1); sheetStack.push(id);
+  sh.scrollTop = 0; document.body.style.overflow = 'hidden';
+  if(!sh.contains(document.activeElement)) sh.focus({ preventScroll:true });
+  syncHistory();
+}
+function closeSheet(id){
+  const bg = $(id), was = bg.classList.contains('open');
+  bg.classList.remove('open');
+  const i = sheetStack.indexOf(id); if(i>=0) sheetStack.splice(i,1);
+  if(!sheetStack.length) document.body.style.overflow = '';
+  if(id==='#scanSheet') stopScanner();
+  if(id==='#bookSheet') bookBase = null;
+  if(id==='#askSheet' && askResolve){ const r = askResolve; askResolve = null; r(null); }
+  if(was){
+    const r = bg._ret; bg._ret = null;
+    if(visible(r)) r.focus({ preventScroll:true });
+    else if(sheetStack.length) $(topSheet()).querySelector('.sheet').focus({ preventScroll:true });
+  }
+  syncHistory();
+}
+// Um passo no histórico enquanto houver painel aberto: o "voltar" do Android fecha o painel em vez de sair do app.
+let histOn = false, histSkip = false, histT = 0;
+function syncHistory(){
+  clearTimeout(histT);
+  histT = setTimeout(()=>{
+    if(sheetStack.length && !histOn){ history.pushState({ sheet:true }, ''); histOn = true; }
+    else if(!sheetStack.length && histOn){ histOn = false; histSkip = true; history.back(); }
+  }, 0);
+}
+window.addEventListener('popstate', ()=>{
+  if(histSkip){ histSkip = false; return; }
+  histOn = false;
+  if(sheetStack.length) requestClose(topSheet());
+  syncHistory();
 });
+// Fechar pelo ×, pelo fundo, pelo Esc ou pelo voltar passa por aqui: a ficha do livro pergunta antes de perder alterações.
+async function requestClose(id){
+  if(id==='#bookSheet' && bookDirty()){
+    const v = await ask({ title:'Alterações não salvas', text:'Você mexeu neste livro e ainda não salvou.',
+      actions:[{ label:'Salvar', value:'save', kind:'primary', focus:true }, { label:'Continuar editando', value:'keep' }, { label:'Descartar alterações', value:'discard', kind:'danger' }] });
+    if(v==='save'){ await saveForm(); return; }
+    if(v!=='discard') return;
+  }
+  closeSheet(id);
+}
+document.querySelectorAll('.sheet-bg').forEach(bg=>{
+  const sh = bg.querySelector('.sheet'), h = sh.querySelector('h2');
+  sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.tabIndex = -1;
+  if(h){ if(!h.id) h.id = bg.id+'Title'; sh.setAttribute('aria-labelledby', h.id); }
+  bg.querySelectorAll('.close').forEach(c=>c.setAttribute('aria-label','Fechar'));
+  bg.addEventListener('click', e=>{ if(e.target===bg || e.target.closest('[data-close]')) requestClose('#'+bg.id); });
+});
+document.addEventListener('keydown', e=>{
+  if(!sheetStack.length) return;
+  const top = $(topSheet());
+  if(e.key==='Escape'){ e.preventDefault(); requestClose(topSheet()); return; }
+  if(e.key!=='Tab') return;
+  const f = [...top.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled && visible(x));
+  if(!f.length) return;
+  const first = f[0], last = f[f.length-1], inside = top.contains(document.activeElement);
+  if(e.shiftKey && (!inside || document.activeElement===first || document.activeElement===top.querySelector('.sheet'))){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && (!inside || document.activeElement===last)){ e.preventDefault(); first.focus(); }
+});
+
+/* Confirmação no estilo do app (no lugar do confirm() do navegador). Resolve com o value do botão, ou null se fechar. */
+let askResolve = null;
+function ask({ title, text, hint='', actions }){
+  return new Promise(res=>{
+    if(askResolve){ const r = askResolve; askResolve = null; r(null); }
+    $('#askTitle').textContent = title; $('#askText').textContent = text;
+    $('#askHint').textContent = hint; $('#askHint').classList.toggle('hidden', !hint);
+    $('#askActions').innerHTML = actions.map((a,i)=>`<button type="button" class="btn ${a.kind||''}" data-i="${i}">${esc(a.label)}</button>`).join('');
+    $('#askActions').onclick = e=>{ const b = e.target.closest('[data-i]'); if(!b) return; const r = askResolve; askResolve = null; closeSheet('#askSheet'); if(r) r(actions[+b.dataset.i].value); };
+    openSheet('#askSheet'); askResolve = res;
+    const fi = Math.max(0, actions.findIndex(a=>a.focus));
+    setTimeout(()=>{ const b = $('#askActions').children[fi]; if(b) b.focus({ preventScroll:true }); }, 30);
+  });
+}
+
+/* Alterações não salvas na ficha do livro */
+let bookBase = null, bookCtx = 0;
+function bookSnapshot(){
+  const vals = [...$('#bookForm').querySelectorAll('input,textarea,select')].filter(x=>x.id && x.type!=='file').map(x=>x.id+'='+x.value);
+  return JSON.stringify([vals, formState.status, formState.rating||0, formState.cover||'', formState.quotes, formState.playlists, formState.criteria||{}, !!formState.fav]);
+}
+function bookDirty(){
+  if(!$('#bookSheet').classList.contains('open') || bookBase===null) return false;
+  if(!editing && F('title').value.trim()) return true;   // livro novo (ex.: vindo do leitor) ainda não salvo
+  return bookSnapshot() !== bookBase;
+}
 
 async function load(){ [books, sessions] = await Promise.all([DB.books.all(), DB.sessions.all()]); render(); renderNow(); }
 
@@ -1200,7 +1323,11 @@ function renderPlaylists(){
       <a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir</a><button type="button" data-pdel="${i}" aria-label="Remover playlist">×</button></div>${frame}</div>`;
   }).join('') : '<p class="hint">Nenhuma playlist anexada ainda.</p>';
 }
-$('#playlists').addEventListener('click', e=>{ const b=e.target.closest('[data-pdel]'); if(!b || !confirm('Remover esta playlist do livro?')) return; formState.playlists.splice(+b.dataset.pdel,1); renderPlaylists(); });
+$('#playlists').addEventListener('click', e=>{
+  const b=e.target.closest('[data-pdel]'); if(!b) return;
+  const i=+b.dataset.pdel, p=formState.playlists[i], ctx=bookCtx; formState.playlists.splice(i,1); renderPlaylists();
+  toast('Playlist removida', { action:'Desfazer', onAction:()=>{ if(ctx!==bookCtx || !$('#bookSheet').classList.contains('open')) return; formState.playlists.splice(Math.min(i,formState.playlists.length),0,p); renderPlaylists(); } });
+});
 $('#btnAddPlaylist').addEventListener('click', ()=>{
   let url = $('#plUrl').value.trim(); if(!url) return $('#plUrl').focus();
   if(!/^https?:\/\//i.test(url)) url = 'https://'+url;
@@ -1236,11 +1363,20 @@ function renderProgress(){
   $('#btnStartRead').textContent = reading ? 'Encerrar leitura' : 'Começar leitura';
 }
 $('#sessList').addEventListener('click', async e=>{
-  const b = e.target.closest('[data-sdel]'); if(!b || !confirm('Apagar este registro de leitura?')) return;
-  await DB.sessions.del(b.dataset.sdel); sessions = await DB.sessions.all(); renderProgress();
+  const b = e.target.closest('[data-sdel]'); if(!b) return;
+  const s = sessions.find(x=>x.id===b.dataset.sdel); if(!s) return;
+  await DB.sessions.del(s.id); sessions = await DB.sessions.all(); renderProgress();
+  toast('Registro apagado', { action:'Desfazer', onAction: async ()=>{
+    await DB.sessions.put(s); sessions = await DB.sessions.all();
+    if($('#bookSheet').classList.contains('open') && editing && editing.id===s.bookId) renderProgress();
+  } });
 });
 ['pages','current'].forEach(k=>F(k).addEventListener('input', renderProgress));
-$('#quotes').addEventListener('click', e=>{ const b=e.target.closest('[data-del]'); if(!b) return; formState.quotes.splice(+b.dataset.del,1); renderQuotes(); });
+$('#quotes').addEventListener('click', e=>{
+  const b=e.target.closest('[data-del]'); if(!b) return;
+  const i=+b.dataset.del, q=formState.quotes[i], ctx=bookCtx; formState.quotes.splice(i,1); renderQuotes();
+  toast('Citação removida', { action:'Desfazer', onAction:()=>{ if(ctx!==bookCtx || !$('#bookSheet').classList.contains('open')) return; formState.quotes.splice(Math.min(i,formState.quotes.length),0,q); renderQuotes(); } });
+});
 $('#btnAddQuote').addEventListener('click', ()=>{
   const text = $('#qText').value.trim(); if(!text) return $('#qText').focus();
   formState.quotes.push({ page:$('#qPage').value.trim(), text }); $('#qText').value=''; $('#qPage').value=''; renderQuotes();
@@ -1252,6 +1388,8 @@ $('#f_status').addEventListener('click', e=>{
 });
 $('#f_rating').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setRating(+b.dataset.n===formState.rating?0:+b.dataset.n); });
 ['title','authors'].forEach(k=>F(k).addEventListener('input', ()=>{ if(!formState.cover) setCover(''); updateHero(); }));
+function markTitleErr(on){ $('#titleErr').classList.toggle('hidden', !on); F('title').closest('.rf').classList.toggle('invalid', on); F('title').setAttribute('aria-invalid', on ? 'true' : 'false'); }
+F('title').addEventListener('input', ()=>{ if(F('title').value.trim()) markTitleErr(false); });
 
 function openForm(book, prefill, opts={}){
   editing = book || null;
@@ -1275,12 +1413,14 @@ function openForm(book, prefill, opts={}){
   if(book) renderProgress();
   $('#btnDelete').classList.toggle('hidden', !book);
   $('#btnSaveNext').classList.toggle('hidden', !!book);
+  markTitleErr(false); bookCtx++;
   openSheet('#bookSheet');
+  bookBase = bookSnapshot();
 }
 
 async function saveForm(opts={}){
   const title = F('title').value.trim();
-  if(!title){ F('title').focus(); toast('Coloque pelo menos o título'); return null; }
+  if(!title){ showTab('ficha'); markTitleErr(true); F('title').focus({ preventScroll:true }); F('title').closest('.rf').scrollIntoView({ block:'center', behavior:'smooth' }); return null; }
   if($('#qText').value.trim()){ formState.quotes.push({ page:$('#qPage').value.trim(), text:$('#qText').value.trim() }); $('#qText').value=''; $('#qPage').value=''; }
   const loanTo = F('loanTo').value.trim();
   const b = Object.assign({}, editing||{}, {
@@ -1306,10 +1446,26 @@ async function saveForm(opts={}){
 $('#bookForm').addEventListener('submit', e=>{ e.preventDefault(); saveForm(); });
 $('#btnSaveNext').addEventListener('click', async ()=>{ if(await saveForm()) openScanner(); });
 $('#btnDelete').addEventListener('click', async ()=>{
-  if(!editing || !confirm(`Excluir “${editing.title}” da biblioteca?`)) return;
-  for(const s of sessions.filter(s=>s.bookId===editing.id)) await DB.sessions.del(s.id);
-  if(active && active.bookId===editing.id){ active=null; LS.set('bib-active', null); }
-  await DB.books.del(editing.id); await load(); closeSheet('#bookSheet'); toast('Livro excluído');
+  if(!editing) return;
+  const book = editing, mine = sessions.filter(s=>s.bookId===book.id);
+  const parts = [];
+  if(mine.length) parts.push(pl(mine.length, 'registro de leitura', 'registros de leitura'));
+  if((book.review||'').trim()) parts.push('a resenha');
+  if((book.quotes||[]).length) parts.push(pl(book.quotes.length, 'citação', 'citações'));
+  if((book.playlists||[]).length) parts.push(pl(book.playlists.length, 'playlist', 'playlists'));
+  const v = await ask({ title:'Excluir livro', text:`Excluir “${book.title}” da biblioteca?`,
+    hint:(parts.length ? `Junto com ele saem ${joinPt(parts)}. ` : '') + 'Dá para desfazer logo em seguida.',
+    actions:[{ label:'Excluir livro', value:'del', kind:'danger' }, { label:'Manter', value:null, kind:'primary', focus:true }] });
+  if(v!=='del' || editing!==book) return;
+  const wasActive = active && active.bookId===book.id ? active : null;
+  for(const s of mine) await DB.sessions.del(s.id);
+  if(wasActive){ active=null; LS.set('bib-active', null); }
+  await DB.books.del(book.id); await load(); closeSheet('#bookSheet');
+  toast('Livro excluído', { action:'Desfazer', onAction: async ()=>{
+    await DB.books.put(book); for(const s of mine) await DB.sessions.put(s);
+    if(wasActive && !active){ active = wasActive; LS.set('bib-active', active); }
+    await load(); toast('O livro voltou para a estante');
+  } });
 });
 $('#btnStartRead').addEventListener('click', async ()=>{
   const b = await saveForm({silent:true}); if(!b) return;
@@ -1322,7 +1478,11 @@ $('#btnManualLog').addEventListener('click', async ()=>{
 });
 
 $('#btnCoverPhoto').addEventListener('click', ()=>$('#coverFile').click());
-$('#btnCoverClear').addEventListener('click', ()=>setCover(''));
+$('#btnCoverClear').addEventListener('click', ()=>{
+  const prev = formState.cover, ctx = bookCtx; if(!prev) return;
+  setCover('');
+  toast('Capa removida', { action:'Desfazer', onAction:()=>{ if(ctx===bookCtx && $('#bookSheet').classList.contains('open')) setCover(prev); } });
+});
 $('#coverFile').addEventListener('change', async e=>{
   const f = e.target.files[0]; if(!f) return; e.target.value='';
   setCover(await resizeImage(f, 480));
@@ -1460,7 +1620,12 @@ function updateSessInfo(){
   $('#sInfo').textContent = info;
 }
 ['s_minutes','s_page'].forEach(id=>$('#'+id).addEventListener('input', updateSessInfo));
+let sessBusy = false;
 $('#btnSessSave').addEventListener('click', async ()=>{
+  if(sessBusy) return; sessBusy = true;
+  try{ await saveSession(); } finally { sessBusy = false; }
+});
+async function saveSession(){
   const b = books.find(x=>x.id===sessCtx.bookId);
   const minutes = +$('#s_minutes').value||0, to = +$('#s_page').value||0;
   if(!minutes && !to){ toast('Coloque os minutos ou a página'); return; }
@@ -1471,18 +1636,22 @@ $('#btnSessSave').addEventListener('click', async ()=>{
   if(to) b.currentPage = String(to);
   if(b.status==='quero' || b.status==='abandonado'){ b.status='lendo'; }
   b.started = b.started || date;
-  if(b.pages && to >= +b.pages && b.status!=='lido' && confirm(`Chegou na última página de “${b.title}”! Marcar como lido?`)){
-    b.status='lido'; b.finished = date;
+  if(b.pages && to >= +b.pages && b.status!=='lido'){
+    const v = await ask({ title:'Última página', text:`Chegou na última página de “${b.title}”! Marcar como lido?`,
+      actions:[{ label:'Marcar como lido', value:'yes', kind:'primary', focus:true }, { label:'Ainda não', value:null }] });
+    if(v==='yes'){ b.status='lido'; b.finished = date; }
   }
   b.updatedAt = new Date().toISOString();
   await DB.books.put(b);
   if(sessCtx.fromTimer){ active=null; LS.set('bib-active', null); }
   await load(); closeSheet('#sessionSheet');
   toast(b.status==='lido' ? 'Mais um livro lido!' : `Leitura registrada: ${fmtDur(minutes)}`);
-});
-$('#btnSessDiscard').addEventListener('click', ()=>{
+}
+$('#btnSessDiscard').addEventListener('click', async ()=>{
   if(sessCtx.fromTimer){
-    if(!confirm('Descartar esta leitura? O tempo não será registrado.')) return;
+    const v = await ask({ title:'Descartar leitura', text:'Descartar esta leitura? O tempo marcado não será registrado.',
+      actions:[{ label:'Descartar', value:'yes', kind:'danger' }, { label:'Continuar', value:null, kind:'primary', focus:true }] });
+    if(v!=='yes') return;
     active=null; LS.set('bib-active', null); renderNow();
   }
   closeSheet('#sessionSheet');
@@ -1805,7 +1974,11 @@ async function handleISBN(raw){
   const dup = books.find(b=>ISBN.to13(b.isbn)===isbn);
   if(dup){
     closeSheet('#scanSheet');
-    if(confirm(`“${dup.title}” já está na sua biblioteca. Quer abrir esse livro?\n\n(Cancelar = cadastrar outro exemplar)`)) return openForm(dup);
+    const v = await ask({ title:'Livro repetido', text:`“${dup.title}” já está na sua biblioteca.`,
+      hint:'Se você tem dois exemplares, dá para cadastrar o outro separado.',
+      actions:[{ label:'Abrir o livro', value:'open', kind:'primary', focus:true }, { label:'Cadastrar outro exemplar', value:'new' }, { label:'Cancelar', value:null }] });
+    if(v==='open') return openForm(dup);
+    if(v!=='new'){ handling=false; return; }
     toast('Buscando dados do livro…');
   }
   setScanStatus(`<span class="spinner"></span>Procurando o livro ${isbn}…`);
@@ -1842,24 +2015,70 @@ $('#btnSettings').addEventListener('click', async ()=>{
   }
   $('#storageNote').innerHTML = note; openSheet('#settingsSheet');
 });
+const backupJSON = () => JSON.stringify({ app:'biblioteca-nanda', version:3, exportedAt:new Date().toISOString(), profile, books, sessions }, null, 1);
 $('#btnExport').addEventListener('click', ()=>{
-  download(`biblioteca-backup-${today()}.json`, JSON.stringify({ app:'biblioteca-nanda', version:3, exportedAt:new Date().toISOString(), profile, books, sessions }, null, 1), 'application/json');
+  download(`biblioteca-backup-${today()}.json`, backupJSON(), 'application/json');
   toast('Backup baixado');
 });
 $('#btnImport').addEventListener('click', ()=>$('#importFile').click());
 $('#importFile').addEventListener('change', async e=>{
   const f = e.target.files[0]; if(!f) return; e.target.value='';
+  let data, list, sess;
   try{
-    const data = JSON.parse(await f.text()); const list = Array.isArray(data) ? data : data.books;
+    data = JSON.parse(await f.text()); list = Array.isArray(data) ? data : data && data.books;
     if(!Array.isArray(list)) throw new Error('formato');
-    const sess = Array.isArray(data.sessions) ? data.sessions : [];
-    const replace = books.length && confirm(`Backup com ${list.length} livros.\n\nOK = substituir a biblioteca atual\nCancelar = juntar com a atual`);
-    if(replace){ await DB.books.clear(); await DB.sessions.clear(); }
-    for(const b of list){ if(b && b.title){ b.id = b.id || uid(); await DB.books.put(b); } }
-    for(const s of sess){ if(s && s.id && s.bookId) await DB.sessions.put(s); }
+    sess = Array.isArray(data.sessions) ? data.sessions.filter(s=>s && s.id && s.bookId) : [];
+  }catch(err){
+    await ask({ title:'Backup não reconhecido', text:'Esse arquivo não parece um backup da Biblioteca.',
+      hint:'Escolha o arquivo .json baixado em “Baixar backup”. O nome começa com biblioteca-backup.', actions:[{ label:'Entendi', value:null, kind:'primary', focus:true }] });
+    return;
+  }
+  const valid = list.filter(b=>b && b.title), skipped = list.length - valid.length;
+  let mode = 'merge';
+  if(books.length){
+    const when = data.exportedAt ? new Date(data.exportedAt).toLocaleDateString('pt-BR') : '';
+    mode = await ask({ title:'Restaurar backup',
+      text:`Backup${when?` de ${when}`:''} com ${pl(valid.length,'livro','livros')} e ${pl(sess.length,'leitura','leituras')}. Neste aparelho você tem ${pl(books.length,'livro','livros')}.`,
+      hint:'Juntar mantém o que você já tem e acrescenta o que falta; se um livro estiver nos dois, fica a versão mais recente. Substituir apaga a biblioteca atual, mas antes eu baixo uma cópia dela.',
+      actions:[{ label:'Juntar com a atual', value:'merge', kind:'primary', focus:true }, { label:'Substituir tudo', value:'replace', kind:'danger' }, { label:'Cancelar', value:null }] });
+    if(!mode) return;
+  }
+  const before = { books:books.slice(), sessions:sessions.slice() };
+  try{
+    if(mode==='replace'){
+      download(`biblioteca-antes-de-restaurar-${today()}.json`, backupJSON(), 'application/json');
+      await DB.books.clear(); await DB.sessions.clear();
+    }
+    const cur = mode==='merge' ? new Map(books.map(b=>[b.id,b])) : new Map();
+    const curSess = mode==='merge' ? new Set(sessions.map(s=>s.id)) : new Set();
+    let added = 0, updated = 0;
+    for(const b of valid){
+      b.id = b.id || uid();
+      const old = cur.get(b.id);
+      if(!old){ await DB.books.put(b); added++; }
+      else if((b.updatedAt||'') > (old.updatedAt||'')){ await DB.books.put(b); updated++; }
+    }
+    for(const s of sess){ if(!curSess.has(s.id)) await DB.sessions.put(s); }
     if(!profile && data.profile && data.profile.name){ profile = data.profile; LS.set('bib-profile', profile); applyProfile(); }
-    await load(); closeSheet('#settingsSheet'); toast(`${list.length} livros restaurados`);
-  }catch(err){ toast('Não consegui ler esse backup'); }
+    await load(); closeSheet('#settingsSheet');
+    const skip = skipped ? ` · ${pl(skipped,'item ignorado','itens ignorados')}` : '';
+    if(mode==='replace'){
+      toast(`${pl(added,'livro restaurado','livros restaurados')}${skip}`, { action:'Desfazer', ms:10000, onAction: async ()=>{
+        await DB.books.clear(); await DB.sessions.clear();
+        for(const b of before.books) await DB.books.put(b);
+        for(const s of before.sessions) await DB.sessions.put(s);
+        await load(); toast('Biblioteca anterior de volta');
+      } });
+    } else {
+      const parts = [pl(added,'livro novo','livros novos')]; if(updated) parts.push(pl(updated,'atualizado','atualizados'));
+      toast(parts.join(' · ') + skip);
+    }
+  }catch(err){
+    await load();
+    await ask({ title:'A restauração não terminou', text:'Algo falhou no meio da restauração.',
+      hint: mode==='replace' ? 'A cópia baixada antes (biblioteca-antes-de-restaurar) tem a sua biblioteca como estava. Restaure por ela.' : 'Sua biblioteca não foi apagada. Tente de novo com o mesmo arquivo.',
+      actions:[{ label:'Entendi', value:null, kind:'primary', focus:true }] });
+  }
 });
 $('#btnCsv').addEventListener('click', ()=>{
   const cols = [['title','Título'],['subtitle','Subtítulo'],['authors','Autores'],['publisher','Editora'],['year','Ano'],['pages','Páginas'],['currentPage','Página atual'],['isbn','ISBN'],
