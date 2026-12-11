@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biblioteca · Nanda Pastre</title>
-<meta name="theme-color" content="#F3ECDF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14100C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1EADC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1814" media="(prefers-color-scheme: dark)">
 <script>try{var t=JSON.parse(localStorage.getItem("bib-theme"));if(t&&t!=="auto")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="description" content="Biblioteca pessoal de Nanda Pastre">
 <link rel="manifest" href="manifest.webmanifest">
@@ -474,6 +474,217 @@
   .av-opt.photo{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--card2)}
   .av-opt.photo svg{width:22px;height:22px}
   .cv img[data-cid]:not([src]){visibility:hidden}
+
+  /* =================== LUZ DE VELA · dark academia moderno =================== */
+  @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format("woff2")}
+
+  :root{
+    color-scheme: light;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* claro: manhã na biblioteca */
+    --paper: oklch(95% 0.018 80);   --paper2: oklch(98.5% 0.008 80);
+    --card1: oklch(99% 0.006 80);   --card2: oklch(96.5% 0.014 78);
+    --sheet1: oklch(97.5% 0.012 80); --sheet2: oklch(95.5% 0.016 80); --tabbg: oklch(96.5% 0.014 80);
+    --ink: oklch(24% 0.025 45);     --ink2: oklch(45% 0.03 50);   --ph: oklch(68% 0.03 60);
+    --rule: oklch(87% 0.025 75);    --track: oklch(89% 0.022 75); --staroff: oklch(84% 0.03 75);
+    --gold: oklch(80% 0.1 80);      --gold2: oklch(86% 0.09 82);  --accent: oklch(50% 0.1 68);
+    --wine: oklch(42% 0.12 28);     --winetext: oklch(45% 0.13 28);
+    --bottle: oklch(30% 0.05 38);   --bottle2: oklch(23% 0.04 38);   /* superfícies "café" (ficha, avatar) */
+    --wood: oklch(36% 0.05 50);     --wood2: oklch(24% 0.035 45);
+    --onink: oklch(97% 0.01 80);    --ongold: oklch(24% 0.04 60);
+    --statbg: var(--card1); --vignette: oklch(60% 0.05 60 / .10);
+    --glow: oklch(85% 0.12 75 / .30);
+    --shadow: 0 1px 2px oklch(30% 0.03 50 / .06), 0 8px 24px -8px oklch(30% 0.04 50 / .18);
+    --r-lg: 24px; --r-md: 18px; --r-sm: 12px;
+    --ease: cubic-bezier(.22,.9,.24,1); --spring: cubic-bezier(.34,1.4,.5,1);
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme=light]){
+    color-scheme: dark;
+    --paper: oklch(19% 0.018 50);   --paper2: oklch(24% 0.02 48);
+    --card1: oklch(25.5% 0.022 46); --card2: oklch(23% 0.02 46);
+    --sheet1: oklch(22% 0.02 48);   --sheet2: oklch(19.5% 0.018 50); --tabbg: oklch(21% 0.02 48);
+    --ink: oklch(92% 0.03 80);      --ink2: oklch(76% 0.035 75);  --ph: oklch(55% 0.03 65);
+    --rule: oklch(34% 0.028 50);    --track: oklch(33% 0.03 50);  --staroff: oklch(38% 0.03 50);
+    --accent: oklch(82% 0.1 80);    --winetext: oklch(76% 0.09 30); --wine: oklch(38% 0.11 28);
+    --onink: oklch(20% 0.02 50);    --statbg: var(--card1); --vignette: oklch(0% 0 0 / .55);
+    --glow: oklch(78% 0.13 70 / .20);
+    --shadow: 0 1px 2px oklch(0% 0 0 / .3), 0 10px 28px -10px oklch(0% 0 0 / .6);
+  } }
+  :root[data-theme=dark]{
+    color-scheme: dark;
+    --paper: oklch(19% 0.018 50);   --paper2: oklch(24% 0.02 48);
+    --card1: oklch(25.5% 0.022 46); --card2: oklch(23% 0.02 46);
+    --sheet1: oklch(22% 0.02 48);   --sheet2: oklch(19.5% 0.018 50); --tabbg: oklch(21% 0.02 48);
+    --ink: oklch(92% 0.03 80);      --ink2: oklch(76% 0.035 75);  --ph: oklch(55% 0.03 65);
+    --rule: oklch(34% 0.028 50);    --track: oklch(33% 0.03 50);  --staroff: oklch(38% 0.03 50);
+    --accent: oklch(82% 0.1 80);    --winetext: oklch(76% 0.09 30); --wine: oklch(38% 0.11 28);
+    --onink: oklch(20% 0.02 50);    --statbg: var(--card1); --vignette: oklch(0% 0 0 / .55);
+    --glow: oklch(78% 0.13 70 / .20);
+    --shadow: 0 1px 2px oklch(0% 0 0 / .3), 0 10px 28px -10px oklch(0% 0 0 / .6);
+  }
+
+  html,body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body{background:
+      radial-gradient(90% 45% at 85% -8%, var(--glow), transparent 65%),
+      radial-gradient(120% 70% at 50% 120%, var(--vignette), transparent 60%),
+      var(--paper);
+    background-attachment:fixed}
+  .wrap{padding:0 20px}
+
+  /* ---- topo ---- */
+  .topbar{display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top,0px)) 0 0}
+  .topbar .greet{flex:1;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .topbar .gear,.topbar .avatar-btn{position:static;flex:none}
+  .topbar .gear{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--paper2);color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .topbar .gear svg{width:19px;height:19px}
+  .topbar .avatar-btn{width:40px;height:40px;box-shadow:none}
+  .hero-head{margin:18px 0 4px}
+  .hero-head h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,11vw,3.4rem);line-height:.92;letter-spacing:-.01em;margin:0;text-transform:none}
+  .hero-head h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+  .hero-head p{margin:8px 0 0;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ink2)}
+
+  /* ---- bloco de leitura ---- */
+  .reading{margin:18px 0 0;padding:0;border:none;background:none;box-shadow:none}
+  .reading::before{display:none}
+  .now-card{display:flex;gap:14px;align-items:center;background:var(--card1);border:1px solid var(--rule);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .now-card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;height:120%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+  .now-card .bk{position:relative;width:64px;aspect-ratio:2/3;flex:none}
+  .now-card .bk .cloth .a,.now-card .bk .cloth .o{display:none}
+  .now-card .bk .cloth .t{font-size:.5rem}
+  .now-card .meta2{flex:1;min-width:0;position:relative;z-index:1}
+  .now-card .k{font-size:.66rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .now-card h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;line-height:1.1;margin:3px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .now-card .s{font-size:.8rem;color:var(--ink2)}
+  .bar{height:5px;border-radius:9px;background:var(--track);margin-top:9px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s var(--ease)}
+  .now-clock{font-family:var(--serif);font-weight:600;font-size:2.7rem;line-height:1;margin:6px 0 2px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .now-clock.paused{opacity:.45}
+  .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;border:none;border-radius:999px;padding:16px 20px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ongold);font-family:var(--sans);font-weight:600;font-size:.98rem;letter-spacing:.01em;
+    box-shadow:0 8px 22px -8px oklch(70% 0.13 70 / .55);transition:transform .25s var(--spring), box-shadow .25s}
+  .cta:active{transform:scale(.97)}
+  .cta svg{width:18px;height:18px}
+  .row2{display:flex;gap:10px;margin-top:10px}
+  .ghost{flex:1;border:1px solid var(--rule);background:var(--paper2);color:var(--ink);border-radius:999px;padding:12px 10px;font-family:var(--sans);font-weight:500;font-size:.88rem;cursor:pointer;transition:transform .2s var(--spring),background .2s}
+  .ghost:active{transform:scale(.97)}
+  .mini-covers{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:14px 2px 2px}
+  .mini-covers::-webkit-scrollbar{display:none}
+  .mini-covers button{flex:none;width:52px;background:none;border:none;padding:0;cursor:pointer;transition:transform .25s var(--spring)}
+  .mini-covers button:active{transform:scale(.94)}
+  .mini-covers .bk{position:relative;width:52px;aspect-ratio:2/3}
+  .mini-covers .bk .cloth .a,.mini-covers .bk .cloth .o{display:none}
+  .mini-covers .bk .cloth .t{font-size:.42rem}
+  .mini-label2{font-size:.66rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-top:18px}
+
+  /* ---- grade de números (bento) ---- */
+  .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .tile{background:var(--card1);border:1px solid var(--rule);border-radius:var(--r-md);padding:14px 14px 12px;box-shadow:var(--shadow)}
+  .tile b{display:block;font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1;color:var(--accent)}
+  .tile span{display:block;margin-top:6px;font-size:.78rem;color:var(--ink2)}
+  .tile.wine{background:linear-gradient(160deg,oklch(42% 0.12 28),oklch(33% 0.1 26));border-color:transparent}
+  .tile.wine b{color:oklch(95% 0.03 80)} .tile.wine span{color:oklch(86% 0.04 40)}
+
+  /* ---- seções ---- */
+  .sec-head{justify-content:flex-start;margin:34px 0 12px;font-family:var(--serif);font-weight:600;font-size:1.7rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .sec-head::before{display:none}
+  .sec-head::after{background:var(--rule);height:1px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border:none;background:none;margin:0 0 14px}
+  .stat{background:var(--card1);border:1px solid var(--rule)!important;border-radius:var(--r-sm);padding:10px 4px 9px}
+  .stat b{font-size:1.5rem;color:var(--ink)}
+  .stat span{letter-spacing:.06em;font-size:.62rem;text-transform:none}
+
+  /* ---- controles: sem caixa-alta, mais macios ---- */
+  .btn,.pill,.chip,.seg button,.sortsel,.tabs button,.linkbtn{text-transform:none!important;letter-spacing:.01em!important;font-family:var(--sans)}
+  .btn{font-size:.9rem;font-weight:500;padding:14px 18px;border-radius:999px;transition:transform .2s var(--spring),background .2s}
+  .btn:active,.pill:active,.chip:active,.seg button:active{transform:scale(.97)}
+  .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;color:var(--ongold)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+  .pill{font-size:.8rem;font-weight:500;padding:9px 15px}
+  .pill.dark{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;color:var(--ongold)}
+  .chip{font-size:.8rem;font-weight:500;padding:8px 14px;background:var(--paper2);border-color:var(--rule);transition:background .2s,color .2s,transform .2s var(--spring)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+  .seg button{font-size:.8rem;font-weight:500;padding:8px 14px}
+  .seg button.on{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+  .sortsel{font-size:.8rem;font-weight:500}
+  .viewtoggle{border-color:var(--rule);background:var(--paper2)}
+  .viewtoggle button.on{background:var(--ink);color:var(--onink)}
+  .search{border:1px solid var(--rule);border-radius:999px;padding:9px 16px;background:var(--paper2)}
+  .search input{font-family:var(--sans);font-size:.95rem}
+  .search input::placeholder{font-style:normal}
+  .caps,.mini-label{letter-spacing:.12em}
+
+  /* ---- estante ---- */
+  .shelf{border-radius:var(--r-lg);border:none;border-image:none;padding:20px 12px 24px;
+    background:linear-gradient(180deg,oklch(17% 0.02 45),oklch(13% 0.015 45));box-shadow:inset 0 0 0 1px oklch(40% 0.04 50 / .5),inset 0 0 40px oklch(0% 0 0 / .7),var(--shadow)}
+  .shelf::before{border-radius:inherit;background:radial-gradient(60% 30% at 50% 0%, oklch(80% 0.12 70 / .16), transparent 70%)}
+  .slot::after{height:9px;bottom:-10px;border-radius:2px;background:linear-gradient(oklch(45% 0.06 50),oklch(28% 0.04 45))}
+  .slot .bk{transition:transform .35s var(--spring)}
+  .slot:hover .bk{transform:translateY(-4px)}
+  .cv{border-radius:3px 6px 6px 3px}
+  .row-book{border-color:var(--rule);transition:background .2s}
+  .row-book h3{font-size:1.15rem}
+
+  /* ---- menu em pílula flutuante ---- */
+  .dock{padding-bottom:calc(14px + var(--safe-b))!important}
+  .dock-inner{width:min(380px,calc(100% - 28px))!important;height:64px!important;border-radius:999px!important;grid-template-columns:repeat(2,1fr) 64px repeat(2,1fr)!important;
+    background:oklch(22% 0.02 48 / .92)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border:1px solid oklch(80% 0.1 80 / .25)!important;box-shadow:0 14px 34px -10px oklch(0% 0 0 / .55)!important}
+  .dock button{font-size:0!important;gap:0!important;color:oklch(80% 0.03 75)!important;height:100%;transition:color .25s,transform .25s var(--spring)}
+  .dock button svg{width:22px!important;height:22px!important}
+  .dock button.on{color:var(--gold2)!important}
+  .dock button:active{transform:scale(.9)}
+  .scanbtn{top:0!important;width:50px!important;height:50px!important;box-shadow:0 6px 16px -4px oklch(70% 0.13 70 / .6)!important;background:linear-gradient(180deg,var(--gold2),var(--gold))!important}
+  .scanbtn svg{width:24px!important;height:24px!important}
+  .dock .scanbtn{color:oklch(24% 0.04 60)!important}
+  .dock button{justify-content:center!important;align-self:stretch}
+  .dock .scanbtn{align-self:center}
+  .search{min-width:0}
+  .nowbar{border-radius:999px;background:var(--card1);border:1px solid var(--rule);box-shadow:var(--shadow);bottom:calc(92px + var(--safe-b))}
+  .nowbar button{background:var(--ink);color:var(--onink);text-transform:none;letter-spacing:.01em;font-size:.78rem;font-weight:500}
+  .nowbar .tt small{letter-spacing:.1em}
+  body{padding-bottom:calc(110px + var(--safe-b))}
+
+  /* ---- painéis deslizantes ---- */
+  .sheet-bg{display:flex!important;opacity:0;pointer-events:none;transition:opacity .35s var(--ease);background:oklch(10% 0.02 45 / .55)}
+  .sheet-bg.open{opacity:1;pointer-events:auto}
+  .sheet{border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .5s var(--ease);border-top:1px solid var(--rule);box-shadow:0 -20px 50px -20px oklch(0% 0 0 / .5)}
+  .sheet-bg.open .sheet{transform:none}
+  @media(min-width:700px){.sheet{border-radius:28px;transform:translateY(24px) scale(.98)}.sheet-bg.open .sheet{transform:none}}
+  .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--rule);margin:-8px auto 14px}
+  #bookSheet .sheet::before{position:absolute;left:50%;transform:translateX(-50%);top:10px;margin:0;z-index:4;background:oklch(90% 0.02 80 / .5)}
+  /* a ficha do livro aparece com fade; a capa "voa" do lugar onde foi tocada */
+  #bookSheet .sheet{transform:none;opacity:0;transition:opacity .35s var(--ease)}
+  #bookSheet.open .sheet{opacity:1}
+  .sheet-head h2{text-transform:none;letter-spacing:0;font-family:var(--serif);font-weight:600;font-size:1.5rem}
+  .close{border-color:var(--rule);background:var(--paper2)}
+
+  /* ---- ficha do livro ---- */
+  .hero{border-radius:28px 28px 0 0;border-bottom:none;
+    background:radial-gradient(70% 90% at 50% 0%, oklch(78% 0.13 70 / .28), transparent 70%), linear-gradient(170deg,oklch(32% 0.06 35),oklch(22% 0.04 38))}
+  .hero .close,.fav{background:oklch(15% 0.02 45 / .55);border-color:oklch(85% 0.08 80 / .5);color:oklch(90% 0.06 80);backdrop-filter:blur(6px)}
+  .hero-title h2{font-size:1.9rem}
+  .tabs{gap:6px;padding:10px 14px;border-bottom:1px solid var(--rule)}
+  .tabs button{flex:none;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:500;color:var(--ink2);background:var(--paper2);transition:all .25s var(--ease)}
+  .tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+  .tabs sup{color:inherit;opacity:.75}
+  .ruled,.prog-box,.criteria{border-top-color:var(--rule)}
+  .quotes .q{border-radius:var(--r-sm);border:1px solid var(--rule);border-left:3px solid var(--gold);border-top-left-radius:0;border-bottom-left-radius:0}
+  .pl{border-radius:var(--r-md)}
+  .note{border:1px solid var(--rule);border-radius:var(--r-md);padding:14px 16px;background:var(--card1)}
+  .toast{background:var(--ink);color:var(--onink);text-transform:none;letter-spacing:.01em;font-size:.85rem;font-weight:500;padding:12px 18px;transition:transform .45s var(--spring)}
+  .start-book h3,.draw-title{font-family:var(--serif)}
+
+  /* ---- entrada suave na primeira abertura ---- */
+  body.intro .hero-head,body.intro .reading,body.intro .sec-head,body.intro .stats,body.intro .toolbar,body.intro .shelf,body.intro .list{animation:rise .7s var(--ease) both}
+  body.intro .reading{animation-delay:.06s} body.intro .sec-head{animation-delay:.12s} body.intro .stats{animation-delay:.16s}
+  body.intro .toolbar{animation-delay:.2s} body.intro .shelf,body.intro .list{animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  }
 </style>
 </head>
 <body>
@@ -491,40 +702,21 @@
   <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></symbol>
   <symbol id="i-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
   <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M5 10h14M10 10v11M5 13.5h14M5 17h14"/></symbol>
 </svg>
 
 <div class="wrap">
-  <header>
-    <button class="avatar-btn" id="btnProfile" aria-label="Perfil"></button>
+  <header class="topbar">
+    <span class="greet" id="greet">Sua biblioteca</span>
     <button class="gear" id="btnSettings" aria-label="Dados e backup"><svg><use href="#i-gear"/></svg></button>
-    <div class="arch">
-      <div class="arch-glass" aria-hidden="true"></div>
-      <!-- gravura: pilha de livros com lamparina -->
-      <svg class="engr" viewBox="0 0 120 92" fill="none" stroke="#D9B865" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14 84h92"/>
-        <path d="M20 84V72h70v12M20 72l4-4h70l-4 4M94 68v12l-4 4"/>
-        <path d="M26 76h58M26 80h58" stroke-width=".7"/>
-        <path d="M28 68v-11h58v11M28 57l3-3h58l-3 3M89 54v11l-3 3"/>
-        <path d="M34 61h44M34 64h44" stroke-width=".7"/>
-        <path d="M24 54v-10h52v10M24 44l5-4h52l-5 4M81 40v10l-5 4"/>
-        <path d="M30 48h38" stroke-width=".7"/>
-        <path d="M86 40c0-6 3-9 3-9h9s3 3 3 9z"/>
-        <path d="M93.5 31v-5M93.5 26c-2-3-1-6 0-9 1 3 2 6 0 9z" fill="rgba(240,190,90,.35)"/>
-        <path d="M88 40l-1 3h14l-1-3" />
-        <path d="M22 58l-3 3M18 64l-3 2M100 62l3 2M102 70l3 1" stroke-width=".7"/>
-        <path d="M60 30c-6-6-14-7-20-6v12c6-1 14 0 20 6 6-6 14-7 20-6V24c-6-1-14 0-20 6zM60 30v12" stroke-width="1.1"/>
-      </svg>
-      <div class="exlibris">Ex Libris</div>
-      <h1>Biblioteca</h1>
-      <div class="by">
-        <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M2 6h22M24 6c3-4 7-4 10-1-3 3-7 3-10 1zM14 6c1-3 4-4 6-3-1 2-4 3-6 3zM14 6c1 3 4 4 6 3-1-2-4-3-6-3z" fill="none" stroke="#C9A24A" stroke-width="1"/></svg>
-        <span id="byName">sua biblioteca</span>
-        <svg viewBox="0 0 40 12" aria-hidden="true" style="transform:scaleX(-1)"><path d="M2 6h22M24 6c3-4 7-4 10-1-3 3-7 3-10 1zM14 6c1-3 4-4 6-3-1 2-4 3-6 3zM14 6c1 3 4 4 6 3-1-2-4-3-6-3z" fill="none" stroke="#C9A24A" stroke-width="1"/></svg>
-      </div>
-    </div>
+    <button class="avatar-btn" id="btnProfile" aria-label="Perfil"></button>
   </header>
+  <div class="hero-head">
+    <h1>Hora da <em>leitura</em></h1>
+    <p id="byName">sua biblioteca</p>
+  </div>
 
   <section class="reading" id="readHome"></section>
   <h2 class="sec-head" id="shelfHead">Estante</h2>
@@ -973,7 +1165,7 @@ function avatarHTML(p){
 }
 function applyProfile(){
   $('#btnProfile').innerHTML = `<div class="av">${avatarHTML(profile)}</div>`;
-  $('#byName').textContent = profileName() ? `de ${profileName()}` : 'sua biblioteca';
+  $('#byName').textContent = profileName() ? `Biblioteca de ${profileName()}` : 'Sua biblioteca pessoal';
   document.title = profileName() ? `Biblioteca · ${profileName()}` : 'Biblioteca';
 }
 let profDraft = null;
@@ -1064,8 +1256,8 @@ function coverHTML(b){
 }
 function progressOf(b){ const t=+b.pages||0, c=+b.currentPage||0; return t ? Math.max(0, Math.min(1, c/t)) : 0; }
 
-function openSheet(id){ $(id).classList.add('open'); $(id).querySelector('.sheet').scrollTop=0; document.body.style.overflow='hidden'; }
-function closeSheet(id){ $(id).classList.remove('open'); if(!document.querySelector('.sheet-bg.open')) document.body.style.overflow=''; if(id==='#scanSheet') stopScanner(); }
+function openSheet(id){ $(id).inert = false; $(id).classList.add('open'); $(id).querySelector('.sheet').scrollTop=0; document.body.style.overflow='hidden'; }
+function closeSheet(id){ $(id).classList.remove('open'); $(id).inert = true; if(!document.querySelector('.sheet-bg.open')) document.body.style.overflow=''; if(id==='#scanSheet') stopScanner(); }
 document.querySelectorAll('.sheet-bg').forEach(bg=>{
   bg.addEventListener('click', e=>{ if(e.target===bg || e.target.closest('[data-close]')) closeSheet('#'+bg.id); });
 });
@@ -1182,7 +1374,7 @@ $('#q').addEventListener('input', e=>{ filter.q = e.target.value; render(); });
 function setView(v){ view=v; LS.set('bib-view', v); render(); }
 $('#vShelf').addEventListener('click', ()=>setView('shelf'));
 $('#vList').addEventListener('click', ()=>setView('list'));
-$('#list').addEventListener('click', e=>{ const b = e.target.closest('[data-id]'); if(b) openForm(books.find(x=>x.id===b.dataset.id)); });
+$('#list').addEventListener('click', e=>{ const b = e.target.closest('[data-id]'); if(b) openForm(books.find(x=>x.id===b.dataset.id), null, { from: b.querySelector('.bk') }); });
 $('#btnTop').addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
 $('#btnShelf').addEventListener('click', ()=>{ const y = $('#shelfHead').getBoundingClientRect().top + scrollY - 12; window.scrollTo({top:y, behavior:'smooth'}); });
 
@@ -1330,6 +1522,17 @@ $('#f_status').addEventListener('click', e=>{
 $('#f_rating').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setRating(+b.dataset.n===formState.rating?0:+b.dataset.n); });
 ['title','authors'].forEach(k=>F(k).addEventListener('input', ()=>{ if(!formState.cover) setCover(''); updateHero(); }));
 
+function flyCover(from){
+  const to = $('#coverPreview');
+  requestAnimationFrame(()=>{
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    if(!a.width || !b.width) return;
+    to.animate([
+      { transform:`translate(${a.left-b.left}px, ${a.top-b.top}px) scale(${a.width/b.width})`, transformOrigin:'top left', boxShadow:'none' },
+      { transform:'none', transformOrigin:'top left' }
+    ], { duration:560, easing:'cubic-bezier(.22,.9,.24,1)' });
+  });
+}
 function openForm(book, prefill, opts={}){
   editing = book || null;
   const b = book || Object.assign({ status:'quero', ownerId: profile ? profile.id : '', rating:0 }, prefill||{});
@@ -1349,6 +1552,7 @@ function openForm(book, prefill, opts={}){
   $('#qText').value=''; $('#qPage').value='';
   setStatus(b.status||'quero'); setRating(b.rating||0); setCover(b.hasPhoto ? 'local' : (b.cover||'')); renderQuotes(); renderPlaylists(); updateReviewMeta(); updateHero();
   showTab(opts.tab || 'ficha');
+  if(opts.from && !matchMedia('(prefers-reduced-motion: reduce)').matches) flyCover(opts.from);
   $('#progSection').classList.toggle('hidden', !book); $('#progHint').classList.toggle('hidden', !!book);
   if(book) renderProgress();
   $('#btnDelete').classList.toggle('hidden', !book);
@@ -1458,26 +1662,53 @@ function togglePause(){
 }
 
 /* ---- Tela inicial: hora da leitura ---- */
+function homeStats(){
+  const now = new Date(), mFrom = localDate(new Date(now.getFullYear(), now.getMonth(), 1)), yFrom = `${now.getFullYear()}-01-01`;
+  const ms = sessions.filter(x=>x.date>=mFrom);
+  const days = new Set(sessions.map(x=>x.date));
+  let streak = 0; const d = new Date(); if(!days.has(localDate(d))) d.setDate(d.getDate()-1);
+  while(days.has(localDate(d))){ streak++; d.setDate(d.getDate()-1); }
+  return { minutes: ms.reduce((a,x)=>a+x.minutes,0), pages: ms.reduce((a,x)=>a+(x.pages||0),0),
+    readYear: books.filter(b=>b.status==='lido' && b.finished && b.finished>=yFrom).length, year: now.getFullYear(), streak };
+}
 function renderHome(){
+  $('#greet').textContent = `${greeting()}${firstName() ? ', '+firstName() : ''}`;
   const el = $('#readHome');
+  const st = homeStats();
+  const bento = books.length ? `<div class="bento">
+      <div class="tile"><b>${st.minutes ? fmtDur(st.minutes) : '0h'}</b><span>lidas este mês</span></div>
+      <div class="tile wine"><b>${st.readYear}</b><span>livro${st.readYear===1?'':'s'} lido${st.readYear===1?'':'s'} em ${st.year}</span></div>
+      <div class="tile"><b>${st.pages}</b><span>páginas este mês</span></div>
+      <div class="tile"><b>${st.streak}</b><span>${st.streak===1?'dia seguido':'dias seguidos'} lendo</span></div>
+    </div>` : '';
   const b = active && books.find(x=>x.id===active.bookId);
   if(b){
     const p = progressOf(b);
-    el.innerHTML = `<div class="rh-top caps">Lendo agora</div>
-      <div class="rh-active"><div class="bk">${coverHTML(b)}</div>
-        <div class="rh-info"><h3>${esc(b.title)}</h3>
-          <div class="rh-clock ${active.pausedAt?'paused':''}" id="homeClock">${fmtClock(elapsed())}</div>
-          <div class="rh-sub">${active.pausedAt ? 'pausado' : `começou na pág. ${active.pageFrom||0}`}${b.pages&&p?` · ${Math.round(p*100)}% lido`:''}</div>
+    el.innerHTML = `<div class="now-card"><div class="bk">${coverHTML(b)}</div>
+        <div class="meta2"><div class="k">Lendo agora</div><h3>${esc(b.title)}</h3>
+          <div class="now-clock ${active.pausedAt?'paused':''}" id="homeClock">${fmtClock(elapsed())}</div>
+          <div class="s">${active.pausedAt ? 'pausado' : `começou na pág. ${active.pageFrom||0}`}${b.pages&&p?` · ${Math.round(p*100)}% lido`:''}</div>
         </div></div>
-      <div class="rh-actions"><button class="btn" data-act="pause">${active.pausedAt?'Continuar':'Pausar'}</button><button class="btn gold" data-act="stop">Encerrar e anotar</button></div>`;
+      <div class="row2"><button class="ghost" data-act="pause">${active.pausedAt?'Continuar':'Pausar'}</button><button class="cta" style="margin-top:0;flex:1.4" data-act="stop">Encerrar e anotar</button></div>${bento}`;
     return;
   }
   const lendo = books.filter(x=>x.status==='lendo').sort((a,c)=>(c.updatedAt||c.addedAt||'').localeCompare(a.updatedAt||a.addedAt||''));
-  el.innerHTML = `<div class="rh-top caps">${greeting()}${firstName()?', '+esc(firstName()):''}</div><h2 class="rh-title">Iniciar leitura</h2>
-    ${lendo.length ? `<div class="rh-sub" style="text-align:center;position:relative">continue de onde parou</div>
-      <div class="rh-row">${lendo.map(x=>{ const p=progressOf(x); return `<button class="rh-book" data-start="${x.id}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div><span class="rh-pct"><i style="width:${Math.round(p*100)}%"></i></span><small>${p?Math.round(p*100)+'%':'continuar'}</small></button>`; }).join('')}</div>`
-    : `<p class="rh-empty">${books.length ? 'Nenhum livro em andamento.<br>Escolha um da estante ou deixe a sorte decidir.' : 'Sua estante está vazia.<br>Adicione seu primeiro livro no botão dourado lá embaixo.'}</p>`}
-    ${books.length ? `<div class="rh-actions"><button class="btn" data-act="pick">Escolher livro</button><button class="btn" data-act="draw">Sortear</button></div>` : ''}`;
+  if(lendo.length){
+    const m = lendo[0], p = progressOf(m), pc = pace(m.id), left = (+m.pages||0) - (+m.currentPage||0);
+    const sub = m.pages ? (p ? `${Math.round(p*100)}%${pc && left>0 ? ` · faltam ~${fmtDur(left*pc)}` : ` · pág. ${m.currentPage} de ${m.pages}`}` : `${m.pages} páginas`) : ((m.authors||[])[0]||'');
+    el.innerHTML = `<div class="now-card" data-start="${esc(m.id)}" style="cursor:pointer"><div class="bk">${coverHTML(m)}</div>
+        <div class="meta2"><div class="k">Continue de onde parou</div><h3>${esc(m.title)}</h3><div class="s">${esc(sub)}</div>
+          <div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div></div>
+      <button class="cta" data-start="${esc(m.id)}"><svg><use href="#i-play"/></svg>Começar a ler</button>
+      ${lendo.length>1 ? `<div class="mini-label2">Também lendo</div><div class="mini-covers">${lendo.slice(1).map(x=>`<button data-start="${esc(x.id)}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div></button>`).join('')}</div>` : ''}
+      <div class="row2"><button class="ghost" data-act="pick">Escolher outro</button><button class="ghost" data-act="draw">Sortear</button></div>${bento}`;
+    return;
+  }
+  el.innerHTML = books.length
+    ? `<div class="now-card"><div class="meta2"><div class="k">Nada em andamento</div><h3>Qual será o próximo?</h3><div class="s">Escolha um livro da estante ou deixe a sorte decidir.</div></div></div>
+       <div class="row2"><button class="cta" style="margin-top:0;flex:1.4" data-act="pick">Escolher livro</button><button class="ghost" data-act="draw">Sortear</button></div>${bento}`
+    : `<div class="now-card"><div class="meta2"><div class="k">Sua estante está vazia</div><h3>Comece pelo primeiro livro</h3><div class="s">Aponte a câmera para o código de barras da contracapa e o resto a gente preenche.</div></div></div>
+       <button class="cta" data-act="add"><svg><use href="#i-add"/></svg>Adicionar livro</button>`;
 }
 $('#readHome').addEventListener('click', e=>{
   const s = e.target.closest('[data-start]'); if(s) return openStart(s.dataset.start);
@@ -1487,6 +1718,7 @@ $('#readHome').addEventListener('click', e=>{
   if(act==='stop' && active) openSession({ bookId:active.bookId, fromTimer:true });
   if(act==='pick') openPick();
   if(act==='draw') openDraw();
+  if(act==='add') openScanner();
 });
 let startId = null;
 function openStart(id){
@@ -1526,7 +1758,7 @@ function renderNow(){
 // a barrinha "lendo agora" só aparece quando o cronômetro grande da tela inicial sai de vista
 let homeVisible = true;
 new IntersectionObserver(es=>{ homeVisible = es[0].isIntersecting; renderNowBar(); }, { threshold:0.15 }).observe($('#readHome'));
-function renderNowBar(){ const b = active && books.find(x=>x.id===active.bookId); $('#nowbar').classList.toggle('hidden', !b || homeVisible); document.body.classList.toggle('reading', !!b && !homeVisible); }
+function renderNowBar(){ $('#btnTop').classList.toggle('on', homeVisible); $('#btnShelf').classList.toggle('on', !homeVisible); const b = active && books.find(x=>x.id===active.bookId); $('#nowbar').classList.toggle('hidden', !b || homeVisible); document.body.classList.toggle('reading', !!b && !homeVisible); }
 setInterval(()=>{ if(!active) return; const t = fmtClock(elapsed()); $('#nowClock').textContent = t; const h = $('#homeClock'); if(h) h.textContent = t; }, 1000);
 $('#btnStop').addEventListener('click', e=>{ e.stopPropagation(); if(active) openSession({ bookId:active.bookId, fromTimer:true }); });
 $('#nowbar').addEventListener('click', ()=>{ const b = active && books.find(x=>x.id===active.bookId); if(b) openForm(b, null, { tab:'leitura' }); });
@@ -2011,7 +2243,7 @@ $('#btnCsv').addEventListener('click', ()=>{
 function applyTheme(t){
   if(t==='light' || t==='dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
   const dark = t==='dark' || (t!=='light' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{ m.content = dark ? '#14100C' : '#F3ECDF'; });
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{ m.content = dark ? '#1F1814' : '#F1EADC'; });
   $('#themeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===t));
 }
 let theme = LS.get('bib-theme','auto'); applyTheme(theme);
@@ -2019,6 +2251,8 @@ $('#themeSeg').addEventListener('click', e=>{ const b=e.target.closest('button')
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>applyTheme(theme));
 
 /* ============ Início ============ */
+document.querySelectorAll('.sheet-bg').forEach(el=>{ if(!el.classList.contains('open')) el.inert = true; });
+document.body.classList.add('intro'); setTimeout(()=>document.body.classList.remove('intro'), 1400);
 if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js'); }
 applyProfile();
 load().then(async ()=>{ if(await migrate()) await load(); applyProfile(); if(!profile) openProfile(true); });
