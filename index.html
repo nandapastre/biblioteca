@@ -1317,7 +1317,7 @@ function pace(bookId){
 // média de minutos por dia de leitura (últimos 30 dias)
 function minutesPerDay(){
   const since = localDate(new Date(Date.now()-30*864e5));
-  const ss = sessions.filter(s=>s.date>=since);
+  const ss = sessions.filter(s=>s.date>=since && s.minutes>0);
   const days = new Set(ss.map(s=>s.date)).size;
   return days ? ss.reduce((a,s)=>a+s.minutes,0)/days : null;
 }
@@ -1430,7 +1430,7 @@ function renderProgress(){
   const mine = sessions.filter(s=>s.bookId===id).sort((a,b)=>(b.start||b.date).localeCompare(a.start||a.date));
   const totalMin = mine.reduce((a,s)=>a+s.minutes,0);
   $('#progEst').textContent = estimateText(id, total, cur) + (mine.length ? ` Já foram ${fmtDur(totalMin)} em ${mine.length} leitura${mine.length>1?'s':''}.` : '');
-  $('#sessList').innerHTML = mine.slice(0,8).map(s=>`<div class="s"><span>${dm(s.date)}</span><span>${fmtDur(s.minutes)}${s.pages?` · ${s.pages} pág.`:''}${s.pageTo?` · até a ${s.pageTo}`:''}</span><button type="button" data-sdel="${s.id}" aria-label="Apagar leitura">×</button></div>`).join('');
+  $('#sessList').innerHTML = mine.slice(0,8).map(s=>`<div class="s"><span>${dm(s.date)}</span><span>${[s.minutes?fmtDur(s.minutes):'', s.pages?`${s.pages} pág.`:'', s.pageTo?`até a ${s.pageTo}`:''].filter(Boolean).join(' · ')}</span><button type="button" data-sdel="${s.id}" aria-label="Apagar leitura">×</button></div>`).join('');
   const reading = active && active.bookId===id;
   $('#btnStartRead').textContent = reading ? 'Encerrar leitura' : 'Começar leitura';
 }
@@ -1510,6 +1510,12 @@ async function saveForm(opts={}){
     addedAt: editing ? editing.addedAt : new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   });
+  // Avançou a página atual pela ficha: vira um registro de leitura (sem minutos), para contar no cartão e no histórico.
+  const prevPage = editing ? (+editing.currentPage||0) : 0, newPage = +b.currentPage||0;
+  const oldFinish = b.status==='lido' && b.finished && b.finished < today();
+  if(editing && newPage > prevPage && !oldFinish){
+    await DB.sessions.put({ id:uid(), bookId:b.id, date:today(), start:new Date().toISOString(), minutes:0, pageFrom:prevPage, pageTo:newPage, pages:newPage-prevPage });
+  }
   await DB.books.put(b); await load();
   if(!opts.silent) toast(editing ? 'Livro atualizado' : 'Livro na estante');
   closeSheet('#bookSheet');
