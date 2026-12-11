@@ -661,6 +661,7 @@
               <button type="button" data-v="quero">Quero ler</button>
               <button type="button" data-v="lendo">Lendo</button>
               <button type="button" data-v="lido">Lido</button>
+              <button type="button" data-v="relendo">Relendo</button>
               <button type="button" data-v="abandonado">Abandonado</button>
             </div>
           </div>
@@ -1076,7 +1077,8 @@ let view = LS.get('bib-view','shelf');
 let editing = null;
 let formState = {};
 let active = LS.get('bib-active', null);   // leitura em andamento {bookId, start, pageFrom}
-const STATUS = { quero:'Quero ler', lendo:'Lendo', lido:'Lido', abandonado:'Abandonado' };
+const STATUS = { quero:'Quero ler', lendo:'Lendo', lido:'Lido', relendo:'Relendo', abandonado:'Abandonado' };
+const isReading = b => !!b && (b.status==='lendo' || b.status==='relendo');
 const CLOTH = ['#2B4235','#5E2422','#24324A','#5A3B26','#3E2E44','#4B4A2E','#33403F','#6B4A26'];
 const RATING_WORDS = ['','Não era pra mim','Mais ou menos','Gostei','Gostei muito','Favorito da vida'];
 const CRITERIA = [['enredo','Enredo'],['personagens','Personagens'],['escrita','Escrita'],['ambientacao','Ambientação'],['emocao','Emoção']];
@@ -1253,12 +1255,12 @@ async function load(){ [books, sessions] = await Promise.all([DB.books.all(), DB
 /* ============ Tela principal ============ */
 function render(){
   const n = books.length, lidos = books.filter(b=>b.status==='lido').length,
-        lendo = books.filter(b=>b.status==='lendo').length, emp = books.filter(b=>b.loanTo).length;
+        lendo = books.filter(isReading).length, emp = books.filter(b=>b.loanTo).length;
   $('#stats').innerHTML = [[n,'livros'],[lidos,'lidos'],[lendo,'lendo'],[emp,'emprestados']]
     .map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
 
   const owners = [...new Set(books.map(b=>b.owner).filter(Boolean))];
-  const chips = [['todos','Todos'],['quero','Quero ler'],['lendo','Lendo'],['lido','Lidos'],['favoritos','♥ Favoritos'],['emprestados','Emprestados']];
+  const chips = [['todos','Todos'],['quero','Quero ler'],['lendo','Lendo'],['lido','Lidos'],['relendo','Relendo'],['favoritos','♥ Favoritos'],['emprestados','Emprestados']];
   $('#filters').innerHTML = chips.map(([v,l])=>`<button class="chip ${filter.status===v?'on':''}" data-status="${v}">${l}</button>`).join('')
     + (owners.length>1 ? ['todas',...owners].map(o=>`<button class="chip ${filter.owner===o?'on':''}" data-owner="${esc(o)}">${o==='todas'?'De todos':esc(o)}</button>`).join('') : '')
     + `<select class="sortsel" id="sort" aria-label="Ordenar">
@@ -1297,7 +1299,7 @@ function render(){
   if(view==='shelf'){
     $('#list').innerHTML = `<div class="shelf">` + list.map(b=>{
       const p = progressOf(b);
-      const mark = b.status==='lendo' ? (p ? `<span class="pbar"><i style="width:${Math.round(p*100)}%"></i></span>` : '<span class="readmark">lendo</span>') : '';
+      const mark = isReading(b) ? (p ? `<span class="pbar"><i style="width:${Math.round(p*100)}%"></i></span>` : `<span class="readmark">${b.status}</span>`) : '';
       return `<button class="slot" data-id="${b.id}" aria-label="${esc(b.title)}">
         <div class="bk">${coverHTML(b)}${b.loanTo?'<span class="loanmark" title="Emprestado"></span>':''}${mark}</div>
       </button>`;}).join('') + `</div>`;
@@ -1310,7 +1312,7 @@ function render(){
           <h3>${esc(b.title)}</h3>
           <div class="author">${esc((b.authors||[]).join(', ')||'Autor desconhecido')}</div>
           <div class="meta">
-            <span>${STATUS[b.status]||''}${b.status==='lendo'&&p?` · ${Math.round(p*100)}%`:''}</span>
+            <span>${STATUS[b.status]||''}${isReading(b)&&p?` · ${Math.round(p*100)}%`:''}</span>
             ${b.loanTo?`<span class="emp">com ${esc(b.loanTo)}</span>`:''}
             ${b.owner && b.owner!==firstName()?`<span>${esc(b.owner)}</span>`:''}
             ${b.rating?`<span class="stars">${'★'.repeat(b.rating)}</span>`:''}
@@ -1490,9 +1492,14 @@ $('#btnAddQuote').addEventListener('click', ()=>{
   formState.quotes.push({ page:$('#qPage').value.trim(), text }); $('#qText').value=''; $('#qPage').value=''; renderQuotes();
 });
 $('#f_status').addEventListener('click', e=>{
-  const b=e.target.closest('button'); if(!b) return; setStatus(b.dataset.v);
+  const b=e.target.closest('button'); if(!b) return;
+  const prev = formState.status; setStatus(b.dataset.v);
   if(b.dataset.v==='lendo' && !F('started').value) F('started').value = today();
-  if(b.dataset.v==='lido' && !F('finished').value) F('finished').value = today();
+  if(b.dataset.v==='relendo'){ const t=+F('pages').value||0, c=+F('current').value||0; if(t && c>=t){ F('current').value=''; renderProgress(); } }
+  if(b.dataset.v==='lido'){
+    if(prev==='relendo' && F('finished').value && F('finished').value<today()){ formState.rereads = [...(formState.rereads||[]), F('finished').value]; F('finished').value = today(); }
+    else if(!F('finished').value) F('finished').value = today();
+  }
 });
 $('#f_rating').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setRating(+b.dataset.n===formState.rating?0:+b.dataset.n); });
 ['title','authors'].forEach(k=>F(k).addEventListener('input', ()=>{ if(!formState.cover) setCover(''); updateHero(); }));
@@ -1512,7 +1519,7 @@ function openForm(book, prefill, opts={}){
   F('notes').value = b.notes||''; F('current').value = b.currentPage||''; F('review').value = b.review||'';
   formState.playlists = (b.playlists||[]).map(p=>({...p})); setCriteria(b.criteria); setFav(b.fav);
   $('#plName').value=''; $('#plUrl').value='';
-  formState.synopsis = b.synopsis || '';
+  formState.synopsis = b.synopsis || ''; formState.rereads = [...(b.rereads||[])];
   formState.quotes = (b.quotes||[]).map(q=>({...q}));
   $('#qText').value=''; $('#qPage').value='';
   setStatus(b.status||'quero'); setRating(b.rating||0); setCover(b.cover||''); renderQuotes(); renderPlaylists(); updateReviewMeta(); updateHero();
@@ -1541,7 +1548,7 @@ async function saveForm(opts={}){
     status:formState.status, rating:formState.rating||0, cover:formState.cover||'',
     started:F('started').value, finished:F('finished').value, currentPage:F('current').value.trim(),
     loanTo, loanDate: loanTo ? (F('loanDate').value || today()) : '',
-    notes:F('notes').value, synopsis: formState.synopsis||'', quotes: formState.quotes||[],
+    notes:F('notes').value, synopsis: formState.synopsis||'', rereads: formState.rereads||[], quotes: formState.quotes||[],
     review:F('review').value, criteria: formState.criteria||{}, playlists: formState.playlists||[], fav: !!formState.fav,
     addedAt: editing ? editing.addedAt : new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -1647,9 +1654,10 @@ async function startReading(id){
     toast(`Encerre antes a leitura de ${other ? other.title : 'outro livro'}`);
     return openSession({ bookId:active.bookId, fromTimer:true });
   }
+  if(b.status==='lido'){ b.status='relendo'; if(b.pages && +b.currentPage>=+b.pages) b.currentPage=''; b.updatedAt = new Date().toISOString(); await DB.books.put(b); await load(); }
+  else if(!isReading(b)){ b.status='lendo'; b.started = b.started || today(); b.updatedAt = new Date().toISOString(); await DB.books.put(b); await load(); }
   active = { bookId:id, start:Date.now(), pageFrom:+b.currentPage||0, pausedAt:null, pausedMs:0 };
   LS.set('bib-active', active);
-  if(b.status!=='lendo'){ b.status='lendo'; b.started = b.started || today(); b.updatedAt = new Date().toISOString(); await DB.books.put(b); await load(); }
   renderNow(); window.scrollTo({top:0, behavior:'smooth'}); toast('Boa leitura!');
 }
 // tempo lido, descontando as pausas
@@ -1676,7 +1684,7 @@ function renderHome(){
       <div class="rh-actions"><button class="btn" data-act="pause">${active.pausedAt?'Continuar':'Pausar'}</button><button class="btn primary" data-act="stop">Encerrar e anotar</button></div>`;
     return;
   }
-  const lendo = books.filter(x=>x.status==='lendo').sort((a,c)=>(c.updatedAt||c.addedAt||'').localeCompare(a.updatedAt||a.addedAt||''));
+  const lendo = books.filter(isReading).sort((a,c)=>(c.updatedAt||c.addedAt||'').localeCompare(a.updatedAt||a.addedAt||''));
   el.innerHTML = `<div class="rh-top caps">${greeting()}${firstName()?', '+esc(firstName()):''}</div><h2 class="rh-title">Iniciar leitura</h2>
     ${lendo.length ? `<div class="rh-sub" style="text-align:center;position:relative">continue de onde parou</div>
       <div class="rh-row">${lendo.map(x=>{ const p=progressOf(x); return `<button class="rh-book" data-start="${x.id}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div><span class="rh-pct"><i style="width:${Math.round(p*100)}%"></i></span><small>${p?Math.round(p*100)+'%':'continuar'}</small></button>`; }).join('')}</div>`
@@ -1709,7 +1717,7 @@ $('#stManual').addEventListener('click', ()=>{ closeSheet('#startSheet'); openSe
 $('#stOpen').addEventListener('click', ()=>{ closeSheet('#startSheet'); const b=books.find(x=>x.id===startId); if(b) openForm(b, null, { tab:'leitura' }); });
 function renderPick(){
   const q = norm($('#pickQ').value);
-  const order = { lendo:0, quero:1, abandonado:2, lido:3 };
+  const order = { lendo:0, relendo:0, quero:1, abandonado:2, lido:3 };
   const list = books.filter(b=>!q || norm(b.title+' '+(b.authors||[]).join(' ')).includes(q))
     .sort((a,b)=>(order[a.status]??4)-(order[b.status]??4) || norm(a.title).localeCompare(norm(b.title)));
   $('#pickList').innerHTML = list.length ? list.map(b=>{ const p=progressOf(b); return `<button class="row-book" data-pick="${b.id}"><div class="bk">${coverHTML(b)}</div><div class="info"><h3>${esc(b.title)}</h3><div class="author">${esc((b.authors||[]).join(', '))}</div><div class="tagline">${b.status==='lido'?'Já lido · reler':STATUS[b.status]||''}${b.status==='lendo'&&p?` · ${Math.round(p*100)}%`:''}</div></div></button>`; }).join('')
@@ -1780,7 +1788,7 @@ async function saveSession(){
   if(b.pages && to >= +b.pages && b.status!=='lido'){
     const v = await ask({ title:'Última página', text:`Chegou na última página de “${b.title}”! Marcar como lido?`,
       actions:[{ label:'Marcar como lido', value:'yes', kind:'primary', focus:true }, { label:'Ainda não', value:null }] });
-    if(v==='yes'){ b.status='lido'; b.finished = date; }
+    if(v==='yes'){ if(b.status==='relendo' && b.finished && b.finished<date) b.rereads = [...(b.rereads||[]), b.finished]; b.status='lido'; b.finished = date; }
   }
   b.updatedAt = new Date().toISOString();
   await DB.books.put(b);
@@ -1889,15 +1897,16 @@ function cardData(){
   let extraPages = 0;
   for(const b of finished){
     const row = rows.get(b.id) || { book:b, date:b.finished, pages:0, minutes:0 };
-    const logged = sessions.filter(s=>s.bookId===b.id).reduce((a,s)=>a+(s.pages||0),0);
+    const since = (b.rereads||[]).slice(-1)[0] || '';   // numa releitura, só contam os registros depois do término anterior
+    const logged = sessions.filter(s=>s.bookId===b.id && s.date>since).reduce((a,s)=>a+(s.pages||0),0);
     const extra = Math.max(0, (+b.pages||0) - logged);
     row.pages += extra; extraPages += extra;
     row.done = true; if(b.finished>row.date) row.date=b.finished; rows.set(b.id, row);
   }
   // Livros em andamento: no período atual entram mesmo sem leitura registrada nele
   const isNow = today()>=r.from && today()<r.to;
-  if(isNow) for(const b of books){ if(b.status==='lendo' && ownerOk(b) && !rows.has(b.id)) rows.set(b.id, { book:b, date:'', pages:0, minutes:0 }); }
-  for(const row of rows.values()) row.reading = !row.done && row.book.status==='lendo';
+  if(isNow) for(const b of books){ if(isReading(b) && ownerOk(b) && !rows.has(b.id)) rows.set(b.id, { book:b, date:'', pages:0, minutes:0 }); }
+  for(const row of rows.values()) row.reading = !row.done && isReading(row.book);
   const list = [...rows.values()].sort((x,y)=>y.date.localeCompare(x.date));
   const top = [...list].sort((x,y)=>y.minutes-x.minutes)[0];
   return { r, rows:list,
@@ -2005,7 +2014,10 @@ async function renderCard(){
     x.fillText(row.pages ? String(row.pages) : '—', cx[2]+cols[2]/2, y);
     x.fillText(row.minutes ? fmtDur(row.minutes) : '—', cx[3]+cols[3]/2, y);
     x.textAlign='left'; x.font='400 27px "Special Elite", monospace';
-    const titleMax = cols[1] - 28 - (row.done ? 92 : row.reading ? 118 : 0);
+    const stampTxt = row.book.status==='relendo' ? 'RELENDO' : 'LENDO';
+    x.font='400 23px "Special Elite", monospace'; spaced(x,3); const stampW = x.measureText(stampTxt).width + 26; spaced(x,0);
+    x.font='400 27px "Special Elite", monospace';
+    const titleMax = cols[1] - 28 - (row.done ? 92 : row.reading ? stampW + 12 : 0);
     x.fillText(fitText(x, row.book.title, titleMax), cx[1]+14, y);
     if(row.done){   // carimbo "LIDO"
       x.save(); x.translate(cx[2]-58, y-9); x.rotate(-0.12 + (R()-.5)*.08);
@@ -2013,9 +2025,9 @@ async function renderCard(){
       x.fillStyle=RED; x.textAlign='center'; x.font='400 23px "Special Elite", monospace'; spaced(x,3); x.fillText('LIDO', 2, 8); spaced(x,0);
       x.restore();
     } else if(row.reading){   // carimbo "LENDO", em tinta azul
-      x.save(); x.translate(cx[2]-70, y-9); x.rotate(0.08 + (R()-.5)*.08);
-      x.globalAlpha=.8; x.strokeStyle=BLUE; x.lineWidth=2.5; x.strokeRect(-53,-20,106,38);
-      x.fillStyle=BLUE; x.textAlign='center'; x.font='400 23px "Special Elite", monospace'; spaced(x,3); x.fillText('LENDO', 2, 8); spaced(x,0);
+      x.save(); x.translate(cx[2]-stampW/2-17, y-9); x.rotate(0.08 + (R()-.5)*.08);
+      x.globalAlpha=.8; x.strokeStyle=BLUE; x.lineWidth=2.5; x.strokeRect(-stampW/2,-20,stampW,38);
+      x.fillStyle=BLUE; x.textAlign='center'; x.font='400 23px "Special Elite", monospace'; spaced(x,3); x.fillText(stampTxt, 2, 8); spaced(x,0);
       x.restore();
     }
   });
