@@ -1822,8 +1822,13 @@ function cardData(){
     row.pages += s.pages||0; row.minutes += s.minutes||0; if(s.date>row.date) row.date = s.date;
     rows.set(s.bookId, row);
   }
+  // Livro terminado: as páginas que nunca foram registradas contam no período em que ele terminou
+  let extraPages = 0;
   for(const b of finished){
     const row = rows.get(b.id) || { book:b, date:b.finished, pages:0, minutes:0 };
+    const logged = sessions.filter(s=>s.bookId===b.id).reduce((a,s)=>a+(s.pages||0),0);
+    const extra = Math.max(0, (+b.pages||0) - logged);
+    row.pages += extra; extraPages += extra;
     row.done = true; if(b.finished>row.date) row.date=b.finished; rows.set(b.id, row);
   }
   // Livros em andamento: no período atual entram mesmo sem leitura registrada nele
@@ -1833,7 +1838,7 @@ function cardData(){
   const list = [...rows.values()].sort((x,y)=>y.date.localeCompare(x.date));
   const top = [...list].sort((x,y)=>y.minutes-x.minutes)[0];
   return { r, rows:list,
-    minutes: ss.reduce((a,s)=>a+s.minutes,0), pages: ss.reduce((a,s)=>a+(s.pages||0),0),
+    minutes: ss.reduce((a,s)=>a+s.minutes,0), pages: ss.reduce((a,s)=>a+(s.pages||0),0) + extraPages,
     finished: finished.length, days: new Set(ss.map(s=>s.date)).size, top: top && top.minutes ? top.book : null };
 }
 
