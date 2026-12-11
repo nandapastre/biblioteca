@@ -1826,6 +1826,10 @@ function cardData(){
     const row = rows.get(b.id) || { book:b, date:b.finished, pages:0, minutes:0 };
     row.done = true; if(b.finished>row.date) row.date=b.finished; rows.set(b.id, row);
   }
+  // Livros em andamento: no período atual entram mesmo sem leitura registrada nele
+  const isNow = today()>=r.from && today()<r.to;
+  if(isNow) for(const b of books){ if(b.status==='lendo' && ownerOk(b) && !rows.has(b.id)) rows.set(b.id, { book:b, date:'', pages:0, minutes:0 }); }
+  for(const row of rows.values()) row.reading = !row.done && row.book.status==='lendo';
   const list = [...rows.values()].sort((x,y)=>y.date.localeCompare(x.date));
   const top = [...list].sort((x,y)=>y.minutes-x.minutes)[0];
   return { r, rows:list,
@@ -1929,16 +1933,21 @@ async function renderCard(){
   shown.forEach((row,i)=>{
     const y = ty+thH+i*rowH + rowH/2 + 9;
     x.fillStyle=INK; x.textAlign='center'; x.font='400 25px "Courier Prime", monospace';
-    x.fillText(dm(row.date), cx[0]+cols[0]/2, y);
+    x.fillText(row.date ? dm(row.date) : '—', cx[0]+cols[0]/2, y);
     x.fillText(row.pages ? String(row.pages) : '—', cx[2]+cols[2]/2, y);
     x.fillText(row.minutes ? fmtDur(row.minutes) : '—', cx[3]+cols[3]/2, y);
     x.textAlign='left'; x.font='400 27px "Special Elite", monospace';
-    const titleMax = cols[1] - 28 - (row.done ? 92 : 0);
+    const titleMax = cols[1] - 28 - (row.done ? 92 : row.reading ? 118 : 0);
     x.fillText(fitText(x, row.book.title, titleMax), cx[1]+14, y);
     if(row.done){   // carimbo "LIDO"
       x.save(); x.translate(cx[2]-58, y-9); x.rotate(-0.12 + (R()-.5)*.08);
       x.globalAlpha=.85; x.strokeStyle=RED; x.lineWidth=2.5; x.strokeRect(-40,-20,80,38);
       x.fillStyle=RED; x.textAlign='center'; x.font='400 23px "Special Elite", monospace'; spaced(x,3); x.fillText('LIDO', 2, 8); spaced(x,0);
+      x.restore();
+    } else if(row.reading){   // carimbo "LENDO", em tinta azul
+      x.save(); x.translate(cx[2]-70, y-9); x.rotate(0.08 + (R()-.5)*.08);
+      x.globalAlpha=.8; x.strokeStyle=BLUE; x.lineWidth=2.5; x.strokeRect(-53,-20,106,38);
+      x.fillStyle=BLUE; x.textAlign='center'; x.font='400 23px "Special Elite", monospace'; spaced(x,3); x.fillText('LENDO', 2, 8); spaced(x,0);
       x.restore();
     }
   });
