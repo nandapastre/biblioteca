@@ -1452,6 +1452,87 @@
   [data-skin=inconfidentes] .mu-body iframe{border-radius:0}
   @media (prefers-reduced-motion: reduce){ .mu-ic{animation:none} }
 
+
+  /* =================== LIVROS QUE SEGUEM O TEMA =================== */
+  [data-ci="0"]{--c:#2B4235}
+  [data-ci="1"]{--c:#5E2422}
+  [data-ci="2"]{--c:#24324A}
+  [data-ci="3"]{--c:#5A3B26}
+  [data-ci="4"]{--c:#3E2E44}
+  [data-ci="5"]{--c:#4B4A2E}
+  [data-ci="6"]{--c:#33403F}
+  [data-ci="7"]{--c:#6B4A26}
+  .cloth[data-ci]{background-color:var(--c)}
+  [data-skin=win95] [data-ci="0"]{--c:#000080;--ct:#fff}
+  [data-skin=win95] [data-ci="1"]{--c:#008080;--ct:#fff}
+  [data-skin=win95] [data-ci="2"]{--c:#800000;--ct:#fff}
+  [data-skin=win95] [data-ci="3"]{--c:#808000;--ct:#fff}
+  [data-skin=win95] [data-ci="4"]{--c:#800080;--ct:#fff}
+  [data-skin=win95] [data-ci="5"]{--c:#006400;--ct:#fff}
+  [data-skin=win95] [data-ci="6"]{--c:#404040;--ct:#fff}
+  [data-skin=win95] [data-ci="7"]{--c:#0050A0;--ct:#fff}
+  [data-skin=inconfidentes] [data-ci="0"]{--c:#000000;--ct:#fff}
+  [data-skin=inconfidentes] [data-ci="1"]{--c:#E10600;--ct:#fff}
+  [data-skin=inconfidentes] [data-ci="2"]{--c:#F3F0EA;--ct:#111}
+  [data-skin=inconfidentes] [data-ci="3"]{--c:#0A3FA8;--ct:#fff}
+  [data-skin=inconfidentes] [data-ci="4"]{--c:#1E1E1E;--ct:#fff}
+  [data-skin=inconfidentes] [data-ci="5"]{--c:#B00400;--ct:#fff}
+  [data-skin=inconfidentes] [data-ci="6"]{--c:#F3F0EA;--ct:#111}
+  [data-skin=inconfidentes] [data-ci="7"]{--c:#000000;--ct:#fff}
+  [data-skin=y2k] [data-ci="0"]{--c:oklch(66% 0.13 205);--ct:#fff}
+  [data-skin=y2k] [data-ci="1"]{--c:oklch(64% 0.21 350);--ct:#fff}
+  [data-skin=y2k] [data-ci="2"]{--c:oklch(62% 0.15 290);--ct:#fff}
+  [data-skin=y2k] [data-ci="3"]{--c:oklch(84% 0.17 128);--ct:#111}
+  [data-skin=y2k] [data-ci="4"]{--c:oklch(45% 0.2 268);--ct:#fff}
+  [data-skin=y2k] [data-ci="5"]{--c:oklch(78% 0.1 230);--ct:#111}
+  [data-skin=y2k] [data-ci="6"]{--c:oklch(74% 0.15 55);--ct:#fff}
+  [data-skin=y2k] [data-ci="7"]{--c:oklch(86% 0.1 170);--ct:#111}
+
+  /* Windows 95: cor chapada, borda em relevo e etiqueta cinza */
+  [data-skin=win95] .cloth{background-image:none!important;box-shadow:inset 2px 2px 0 rgba(255,255,255,.55),inset -2px -2px 0 rgba(0,0,0,.6)!important;border-radius:0!important}
+  [data-skin=win95] .cloth::before,[data-skin=win95] .cloth::after,[data-skin=win95] .cloth .o,[data-skin=win95] .cloth .orn{display:none}
+  [data-skin=win95] .cloth .plate{background:#c0c0c0;border:0;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #808080,1px 1px 0 #000;color:#000;padding:7% 5%;width:84%}
+  [data-skin=win95] .cloth .t{font:bold clamp(.62rem,2.8vw,.8rem)/1.15 Tahoma,Verdana,sans-serif;color:#000}
+  [data-skin=win95] .cloth .a{font:clamp(.45rem,2vw,.55rem) Tahoma,Verdana,sans-serif;letter-spacing:0;text-transform:none;color:#000;margin-top:4px}
+  [data-skin=win95] .spine .bk{background:var(--c);box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -2px 0 rgba(0,0,0,.6),2px 0 0 #000}
+  [data-skin=win95] .spine .bk::before,[data-skin=win95] .spine .bk::after{border-color:#c0c0c0;border-width:2px 0}
+  [data-skin=win95] .sp-t{font:bold min(13px,calc(var(--w) * .42)) Tahoma,Verdana,sans-serif;color:#fff;text-shadow:none}
+  [data-skin=win95] .sp-a{font:9px Tahoma,sans-serif;letter-spacing:0;text-transform:none;color:#dcdcdc}
+
+  /* Inconfidentes: preto, vermelho, papel e azul, título condensado inclinado e listras */
+  [data-skin=inconfidentes] .cloth{background-image:repeating-linear-gradient(115deg,transparent 0 6px,rgba(225,6,0,.9) 6px 9px) !important;background-size:100% 9%!important;background-repeat:no-repeat!important;background-position:0 94%!important;color:var(--ct)!important;align-items:flex-start;justify-content:flex-start;text-align:left;padding:14% 10%}
+  [data-skin=inconfidentes] .cloth[data-ci="1"],[data-skin=inconfidentes] .cloth[data-ci="5"]{background-image:repeating-linear-gradient(115deg,transparent 0 6px,rgba(0,0,0,.85) 6px 9px)!important}
+  [data-skin=inconfidentes] .cloth::before{inset:auto auto 0 0;width:100%;height:5px;border:0;background:var(--i-red)}
+  [data-skin=inconfidentes] .cloth[data-ci="1"]::before,[data-skin=inconfidentes] .cloth[data-ci="5"]::before{background:#000}
+  [data-skin=inconfidentes] .cloth::after,[data-skin=inconfidentes] .cloth .o,[data-skin=inconfidentes] .cloth .orn{display:none}
+  [data-skin=inconfidentes] .cloth .plate{background:none;border:0;box-shadow:none;padding:0;width:100%;align-items:flex-start}
+  [data-skin=inconfidentes] .cloth .t{font:italic 800 clamp(.8rem,3.6vw,1.05rem)/.95 var(--i-tit);text-transform:uppercase;color:var(--ct);-webkit-line-clamp:5}
+  [data-skin=inconfidentes] .cloth .a{font:italic clamp(.5rem,2.2vw,.62rem) var(--i-ref);letter-spacing:0;text-transform:none;color:var(--ct);opacity:.85;margin-top:6px}
+  [data-skin=inconfidentes] .spine .bk{background:var(--c);border-radius:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),2px 0 0 rgba(0,0,0,.5)}
+  [data-skin=inconfidentes] .spine .bk::before{top:auto;bottom:0;left:0;right:0;height:8px!important;border:0;background:repeating-linear-gradient(115deg,transparent 0 3px,var(--i-red) 3px 5px)}
+  [data-skin=inconfidentes] .spine[data-ci="1"] .bk::before,[data-skin=inconfidentes] .spine[data-ci="5"] .bk::before{background:repeating-linear-gradient(115deg,transparent 0 3px,#000 3px 5px)}
+  [data-skin=inconfidentes] .spine .bk::after{display:none}
+  [data-skin=inconfidentes] .sp-t{font:italic 800 min(16px,calc(var(--w) * .5)) var(--i-tit);text-transform:uppercase;color:var(--ct)!important;text-shadow:none}
+  [data-skin=inconfidentes] .sp-a{font:italic 9px var(--i-ref);letter-spacing:0;text-transform:none;color:var(--ct)!important;opacity:.8}
+
+  /* Y2K: gelatina translúcida com brilho */
+  [data-skin=y2k] .cloth{background-image:linear-gradient(160deg,rgba(255,255,255,.55) 0 18%,rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 60%,rgba(255,255,255,.25)),radial-gradient(120% 80% at 50% 110%,rgba(255,255,255,.35),transparent 60%)!important;
+    border-radius:10px!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 -8px 16px rgba(20,10,80,.18)!important;color:var(--ct)!important}
+  [data-skin=y2k] .cloth::before{inset:6% 10% auto 10%;height:14%;border:0;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+  [data-skin=y2k] .cloth::after,[data-skin=y2k] .cloth .o,[data-skin=y2k] .cloth .orn{display:none}
+  [data-skin=y2k] .cloth .plate{background:none;border:0;box-shadow:none}
+  [data-skin=y2k] .cloth .t{font:700 clamp(.8rem,3.6vw,1.05rem)/1.05 var(--y-tit);color:var(--ct);text-shadow:0 1px 2px rgba(20,10,80,.35)}
+  [data-skin=y2k] .cloth[data-ci="3"] .t,[data-skin=y2k] .cloth[data-ci="5"] .t,[data-skin=y2k] .cloth[data-ci="7"] .t{color:oklch(28% 0.19 268);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  [data-skin=y2k] .cloth .a{font:600 clamp(.5rem,2.2vw,.62rem) var(--y-tit);letter-spacing:.02em;text-transform:none;color:inherit;opacity:.9}
+  [data-skin=y2k] .cloth[data-ci="3"],[data-skin=y2k] .cloth[data-ci="5"],[data-skin=y2k] .cloth[data-ci="7"]{color:oklch(28% 0.19 268)!important}
+  [data-skin=y2k] .spine .bk{background:linear-gradient(90deg,rgba(255,255,255,.45),rgba(255,255,255,.1) 30%,rgba(255,255,255,0) 60%,rgba(20,10,80,.18)),var(--c);border-radius:8px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),2px 2px 6px rgba(20,10,80,.3)}
+  [data-skin=y2k] .spine .bk::before,[data-skin=y2k] .spine .bk::after{display:none}
+  [data-skin=y2k] .sp-t{font:700 min(14px,calc(var(--w) * .46)) var(--y-tit);color:#fff;text-shadow:0 1px 2px rgba(20,10,80,.45)}
+  [data-skin=y2k] .spine[data-ci="3"] .sp-t,[data-skin=y2k] .spine[data-ci="5"] .sp-t,[data-skin=y2k] .spine[data-ci="7"] .sp-t{color:oklch(28% 0.19 268);text-shadow:none}
+  [data-skin=y2k] .sp-a{font:600 9px var(--y-tit);letter-spacing:.04em;text-transform:none;color:inherit;opacity:.85}
+  [data-skin=y2k] .spine[data-ci="3"] .sp-a,[data-skin=y2k] .spine[data-ci="5"] .sp-a,[data-skin=y2k] .spine[data-ci="7"] .sp-a{color:oklch(28% 0.19 268)}
+  [data-skin=y2k] .spine:not([data-ci="3"]):not([data-ci="5"]):not([data-ci="7"]) .sp-a{color:#fff}
+
   /* =================== E-BOOKS E AUDIOLIVROS =================== */
   .spine.digital .bk{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 30%,rgba(0,0,0,.25)),linear-gradient(180deg,#46505f,#262b33);border-radius:7px;
     box-shadow:inset 0 0 0 2px #1b1f25,inset 0 0 0 3px rgba(160,200,255,.22),2px 0 4px rgba(0,0,0,.45);padding:14px 0 10px}
@@ -1462,6 +1543,34 @@
   [data-skin=win95] .fmt-badge{background:#000080;border-radius:0;font-family:var(--sans)}
   [data-skin=inconfidentes] .fmt-badge{background:#000;border-radius:0;font:italic 800 .75rem var(--i-tit)}
   [data-skin=win95] .spine.digital .bk{border-radius:2px}
+  [data-skin=win95] .spine.digital .bk{background:#808080;border-radius:0;box-shadow:inset 2px 2px 0 #dfdfdf,inset -2px -2px 0 #000,2px 0 0 #000}
+  [data-skin=win95] .spine.digital .sp-t{font-family:Tahoma,Verdana,sans-serif;font-weight:bold;color:#fff}
+  [data-skin=win95] .sp-fmt{border-color:#fff;color:#fff;border-radius:0}
+  [data-skin=inconfidentes] .spine.digital .bk{background:#2a2a2a;border-radius:0;box-shadow:inset 0 0 0 1px #555,2px 0 0 rgba(0,0,0,.5)}
+  [data-skin=inconfidentes] .spine.digital .sp-t{font:italic 800 min(15px,calc(var(--w) * .48)) var(--i-tit);text-transform:uppercase;color:#F3F0EA}
+  [data-skin=y2k] .spine.digital .bk{background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.06) 35%,rgba(0,0,0,.1)),oklch(32% 0.08 275 / .72);border-radius:10px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),2px 2px 6px rgba(20,10,80,.3)}
+  [data-skin=y2k] .spine.digital .sp-t{font-family:var(--y-tit);font-weight:700;color:#fff}
+  [data-skin=win95] h1,[data-skin=win95] h2,[data-skin=win95] h3,[data-skin=win95] #cardPeriod{color:#000}
+  [data-skin=win95] .topbar .greet{color:#fff}
+  [data-skin=win95] #btnSettings,[data-skin=win95] #btnProfile{position:relative}
+  [data-skin=win95] #btnSettings::after,[data-skin=win95] #btnProfile::after{content:"";position:absolute;inset:-9px -7px}
+  [data-skin=win95] .cta,[data-skin=win95] .ghost{min-height:44px}
+  /* legenda da estante com as cores reais de cada tema */
+  .shelf-legend i.lg-mark{background:var(--gold2,#E2C478)} .shelf-legend i.lg-loan{background:oklch(45% 0.13 28)}
+  .shelf-legend i.lg-dig{clip-path:none;width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:none;font:600 9px/11px var(--sans);text-align:center;font-style:normal;vertical-align:-3px}
+  [data-skin=win95] .shelf-legend i.lg-mark,[data-skin=win95] .sp-mark{background:#000080}
+  [data-skin=inconfidentes] .shelf-legend i.lg-mark{background:var(--i-red)} [data-skin=inconfidentes] .shelf-legend i.lg-loan{background:var(--i-blue)}
+  [data-skin=inconfidentes] .sp-loan{background:var(--i-blue)}
+  [data-skin=y2k] .shelf-legend i.lg-mark{background:oklch(65% 0.22 350)} [data-skin=y2k] .shelf-legend i.lg-loan,[data-skin=y2k] .sp-loan{background:oklch(45% 0.2 268)}
+  .shelf-tip{margin:6px 2px 0;font-size:.85rem;color:var(--ink2)}
+  [data-skin=y2k] .shelf-legend,[data-skin=y2k] .shelf-tip{color:var(--y-mute)}
+  .spine:active .bk{transform:translateY(-10px)}
+  .card-tip{margin:4px 0 10px;text-align:center}
+  #skinSeg .sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+  .sw-bib{background:linear-gradient(135deg,#2B4235 50%,#B8913E 50%)} .sw-inc{background:linear-gradient(135deg,#000 50%,#E10600 50%)}
+  .sw-w95{background:linear-gradient(135deg,#008080 50%,#000080 50%)} .sw-y2k{background:conic-gradient(#ffd6f5,#c9f3ff,#d8c9ff,#ff5cc8,#ffd6f5)}
+  @media (prefers-color-scheme: dark){ [data-skin=y2k]:not([data-theme=light]) .chip.on,[data-skin=y2k]:not([data-theme=light]) .seg button.on,[data-skin=y2k]:not([data-theme=light]) .viewtoggle button.on{background:var(--y-pinkfill)!important;border-color:#fff!important} }
+  [data-skin=y2k][data-theme=dark] .chip.on,[data-skin=y2k][data-theme=dark] .seg button.on,[data-skin=y2k][data-theme=dark] .viewtoggle button.on{background:var(--y-pinkfill)!important;border-color:#fff!important}
   #fmtPick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 </style>
 </head>
@@ -1810,6 +1919,7 @@
     <div class="opts seg" id="cardFormat">
       <button data-v="feed">Feed 4:5</button><button data-v="story">Stories 9:16</button>
     </div>
+    <p class="hint card-tip">O visual do cartão acompanha o tema do app. Para mudar, toque na engrenagem e escolha outro tema.</p>
     <img class="card-preview" id="cardImg" alt="Prévia do cartão de leitura">
     <div class="form-actions">
       <button class="btn primary" id="btnCardShare">Compartilhar</button>
@@ -1828,7 +1938,7 @@
     <p class="hint" style="margin:8px 0 20px">Quem aparece em “De quem” na ficha do livro. Mudar um nome aqui atualiza todos os livros dessa pessoa.</p>
     <span class="caps mini-label" style="margin-top:0">Tema</span>
     <div class="seg" id="skinSeg" style="margin-bottom:16px">
-      <button type="button" data-v="biblioteca">Biblioteca</button><button type="button" data-v="inconfidentes">Inconfidentes</button><button type="button" data-v="win95">Windows 95</button><button type="button" data-v="y2k">Y2K</button>
+      <button type="button" data-v="biblioteca"><i class="sw sw-bib" aria-hidden="true"></i>Biblioteca</button><button type="button" data-v="inconfidentes"><i class="sw sw-inc" aria-hidden="true"></i>Inconfidentes</button><button type="button" data-v="win95"><i class="sw sw-w95" aria-hidden="true"></i>Windows 95</button><button type="button" data-v="y2k"><i class="sw sw-y2k" aria-hidden="true"></i>Y2K</button>
     </div>
     <span class="caps mini-label" style="margin-top:0">Claro ou escuro</span>
     <div class="seg" id="themeSeg" style="margin-bottom:20px">
@@ -2126,8 +2236,8 @@ const RATING_WORDS = ['','Não era pra mim','Mais ou menos','Gostei','Gostei mui
 const CRITERIA = [['enredo','Enredo'],['personagens','Personagens'],['escrita','Escrita'],['ambientacao','Ambientação'],['emocao','Emoção']];
 
 function clothHTML(title, authors){
-  const h = hash(title), color = CLOTH[h % CLOTH.length], pat = 'p'+(Math.floor(h/7)%4);
-  return `<div class="cv cloth ${pat}" style="background-color:${color}"><div class="plate"><div class="t">${esc(title||'Sem título')}</div><div class="o"></div><div class="a">${esc((authors||[])[0]||'')}</div></div></div>`;
+  const h = hash(title), pat = 'p'+(Math.floor(h/7)%4);
+  return `<div class="cv cloth ${pat}" data-ci="${h % CLOTH.length}"><div class="plate"><div class="t">${esc(title||'Sem título')}</div><div class="o"></div><div class="a">${esc((authors||[])[0]||'')}</div></div></div>`;
 }
 // capas fotografadas: só são lidas do banco quando aparecem na tela
 const coverURLs = new Map();
@@ -2338,7 +2448,7 @@ function render(){
   $('#vShelf').classList.toggle('on', view==='shelf'); $('#vList').classList.toggle('on', view==='list'); $('#vSpine').classList.toggle('on', view==='spine');
   ['vSpine','vShelf','vList'].forEach(i=>$('#'+i).setAttribute('aria-pressed', $('#'+i).classList.contains('on')));
   $('#shelfSub').textContent = !n ? 'Sua estante está vazia'
-    : dig ? `${fis} físico${fis===1?'':'s'} e ${dig} digita${dig===1?'l':'is'}${lendo ? `, ${lendo} em leitura` : ''}`
+    : dig ? `${fis} físico${fis===1?'':'s'} e ${dig} digita${dig===1?'l':'is'}${lendo ? `, ${lendo} em leitura` : ''}${emp ? `, ${emp} emprestado${emp===1?'':'s'}` : ''}`
     : `${n} livro${n===1?'':'s'} na estante${lendo ? `, ${lendo} em leitura` : ''}`;
 
   const q = norm(filter.q);
@@ -2371,7 +2481,8 @@ function render(){
 
   if(view==='spine'){
     $('#list').innerHTML = `<div class="shelf bookcase">` + list.map(spineHTML).join('') + `</div>
-      <div class="shelf-legend"><span><i style="background:var(--gold2,#E2C478)"></i>marcador: em leitura</span><span><i style="background:oklch(45% 0.13 28)"></i>faixa: emprestado</span>${books.some(isDigital)?'<span><i style="background:#3a4250;clip-path:none;border-radius:2px"></i>grafite: e-book ou áudio</span>':''}</div>`;
+      <div class="shelf-legend"><span><i class="lg-mark"></i>fita: lendo agora</span><span><i class="lg-loan"></i>faixa: emprestado</span>${books.some(isDigital)?'<span><i class="lg-dig">e</i>lombada lisa: e-book ou áudio</span>':''}</div>
+      <p class="shelf-tip">Toque num livro para abrir a ficha.</p>`;
   } else if(view==='shelf'){
     $('#list').innerHTML = `<div class="shelf">` + list.map(b=>{
       const p = progressOf(b);
@@ -2425,14 +2536,13 @@ function spineHTML(b){
   const h = hash(b.title), pages = +b.pages || 250;
   const w = Math.round(Math.max(24, Math.min(60, 14 + pages/14)));
   const ht = 148 + (h % 6) * 8;
-  const color = CLOTH[h % CLOTH.length];
   const author = ((b.authors||[])[0]||'').trim().split(/\s+/).pop() || '';
   const p = progressOf(b);
   if(isDigital(b)) return `<button class="spine digital" data-id="${b.id}" style="--w:${Math.max(30,w-6)}px;--h:${ht-6}px">
     <span class="sr-only">${esc(b.title)}${(b.authors||[])[0] ? ', de '+esc(b.authors[0]) : ''}, ${FORMATO[b.format]}${isReading(b) ? ', '+b.status+(p?` ${Math.round(p*100)}%`:'') : ''}</span>
     <span class="bk" aria-hidden="true">${isReading(b)?'<span class="sp-mark"></span>':''}<span class="sp-t">${esc(b.title)}</span><span class="sp-fmt">${b.format==='audio'?'♫':'e'}</span></span>
   </button>`;
-  return `<button class="spine sp${(h>>3)%3}${b.loanTo?' loaned':''}" data-id="${b.id}" style="--w:${w}px;--h:${ht}px;--c:${color}">
+  return `<button class="spine sp${(h>>3)%3}${b.loanTo?' loaned':''}" data-id="${b.id}" data-ci="${h % CLOTH.length}" style="--w:${w}px;--h:${ht}px">
     <span class="sr-only">${esc(b.title)}${(b.authors||[])[0] ? ', de '+esc(b.authors[0]) : ''}${b.loanTo ? ', emprestado para '+esc(b.loanTo) : ''}${isReading(b) ? ', '+b.status+(p?` ${Math.round(p*100)}%`:'') : ''}</span>
     <span class="bk" aria-hidden="true">${isReading(b)?'<span class="sp-mark"></span>':''}<span class="sp-t">${esc(b.title)}</span><span class="sp-a">${esc(author)}</span>${b.loanTo?'<span class="sp-loan"></span>':''}</span>
   </button>`;
@@ -2495,7 +2605,9 @@ function setFormat(v){
   const dig = v!=='fisico';
   $('#shelfLbl').textContent = dig ? 'Onde leio:' : 'Onde está:';
   F('shelf').placeholder = v==='ebook' ? 'ex.: Kindle, Kobo, celular' : v==='audio' ? 'ex.: Audible, Storytel, Spotify' : 'ex.: estante da sala';
-  document.querySelectorAll('#bookForm .rf-loan').forEach(r=>r.hidden = dig);
+  const lent = !!F('loanTo').value.trim();
+  document.querySelectorAll('#bookForm .rf-loan').forEach(r=>r.hidden = dig && !lent);
+  if(dig && lent) toast('Este livro está marcado como emprestado. Apague o empréstimo se não fizer mais sentido.');
 }
 $('#fmtPick').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setFormat(b.dataset.v); });
 function setStatus(v){ formState.status=v; $('#f_status').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===v)); }
@@ -2682,7 +2794,7 @@ async function saveForm(opts={}){
   // dono: id de uma pessoa cadastrada (cria a pessoa se for nova)
   const ownerId = F('owner').value || (profile ? profile.id : '');
   const format = F('format').value || 'fisico';
-  const loanTo = format==='fisico' ? F('loanTo').value.trim() : '';
+  const loanTo = F('loanTo').value.trim();
   const b = Object.assign({}, editing||{}, {
     id: editing ? editing.id : uid(),
     title, subtitle:F('subtitle').value.trim(),
@@ -2993,7 +3105,11 @@ $('#btnSessDiscard').addEventListener('click', async ()=>{
 let music = null;   // { bookId, p, info, ctrl, autoPaused, paused }
 function playableLists(b){ return ((b && b.playlists) || []).filter(p=>{ const i = musicInfo(p.url); return i && i.embed; }); }
 function musicButton(b){
-  if(music && music.bookId===b.id) return `<button class="ghost now-music" data-act="music-show"><span class="n" aria-hidden="true">♪</span>${music.paused ? 'Música pausada' : 'Tocando: '+esc(music.p.name || music.info.svc)}</button>`;
+  if(music && music.bookId===b.id){
+    const nome = esc(music.p.name || music.info.svc);
+    const txt = music.paused ? `Música pausada: ${nome}` : (music.ctrl || music.info.yt) ? `Tocando: ${nome}` : `Playlist aberta: ${nome}`;
+    return `<button class="ghost now-music" data-act="music-show"><span class="n" aria-hidden="true">♪</span>${txt}</button>`;
+  }
   return playableLists(b).length
     ? `<button class="ghost now-music" data-act="music"><span class="n" aria-hidden="true">♪</span>Tocar playlist</button>`
     : `<button class="ghost now-music" data-act="music-add"><span class="n" aria-hidden="true">♪</span>Anexar uma playlist a este livro</button>`;
@@ -3050,12 +3166,14 @@ function startMusic(b, p){
     }).catch(()=>{ if(music===mine) plain(); });
   } else plain();
   afterMusicChange();
+  toast('Se a música não começar sozinha, toque no play do player.');
   if(active && active.pausedAt) setTimeout(syncMusic, 1500);
 }
 function ytCmd(func){ const f = $('#muFrame'); if(f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event:'command', func, args:[] }), '*'); }
 function pauseMusic(auto){
   if(!music || music.paused) return;
-  if(music.ctrl) music.ctrl.pause(); else if(music.info.yt) ytCmd('pauseVideo'); else return;
+  if(music.ctrl) music.ctrl.pause(); else if(music.info.yt) ytCmd('pauseVideo');
+  else { if(auto && !music.warned){ music.warned = true; toast(`O player do ${music.info.svc} não pausa junto com o cronômetro. Pause por ele.`); } return; }
   music.paused = true; music.autoPaused = !!auto; paintMusic();
 }
 function resumeMusic(){
@@ -3367,7 +3485,7 @@ async function renderCardAero(d, story){
     const ix=MX+60, iy=MY+130; let rg=x.createRadialGradient(ix-10,iy-12,4,ix,iy,36); rg.addColorStop(0,'#9FD4FF'); rg.addColorStop(1,'#1050C0');
     x.fillStyle=rg; x.beginPath(); x.arc(ix,iy,34,0,Math.PI*2); x.fill(); x.fillStyle='#fff'; x.font=`bold italic 44px Georgia, serif`; x.textAlign='center'; x.fillText('i',ix,iy+15); x.textAlign='left';
     x.fillStyle='#000'; x.font=`bold 26px ${UI}`;
-    x.fillText(d.finished ? `Parabéns! ${d.finished} ${d.finished===1?'livro concluído':'livros concluídos'}.` : 'Leitura salva com sucesso.', MX+118, MY+112);
+    x.fillText(d.finished ? `Parabéns! ${d.finished} ${d.finished===1?'livro concluído':'livros concluídos'}.` : `Você leu ${fmtDur(d.minutes)} neste período.`, MX+118, MY+112);
     x.font=`23px ${UI}`; if(d.top) x.fillText(fitText(x, 'Mais lido: '+d.top.title, MW-150), MX+118, MY+150);
     const ox=MX+MW/2-70, oy=MY+MH-62; x.fillStyle='#000'; x.fillRect(ox-3,oy-3,146,50); x.fillStyle='#C0C0C0'; x.fillRect(ox,oy,140,44); x.fillStyle='#fff'; x.fillRect(ox,oy,140,2); x.fillRect(ox,oy,2,44); x.fillStyle='#808080'; x.fillRect(ox,oy+42,140,2); x.fillRect(ox+138,oy,2,44);
     x.setLineDash([2,3]); x.strokeStyle='#000'; x.lineWidth=1; x.strokeRect(ox+8,oy+7,124,30); x.setLineDash([]);
