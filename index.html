@@ -1001,6 +1001,141 @@
   [data-skin=win95] .owner-add,[data-skin=win95] .owner-new{font:13px var(--sans)!important}
   [data-skin=win95] .slot .pbar i{background:#E2C478!important}
   [data-skin=win95] .linkbtn{padding:6px 12px!important;margin:10px auto 0}
+
+  /* =================== TEMA INCONFIDENTES (data-skin="inconfidentes") =================== */
+  @font-face{font-family:"Barlow Condensed";font-weight:700;font-style:italic;font-display:swap;src:url(barlow-condensed-latin-700-italic.woff2) format("woff2")}
+  @font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(barlow-condensed-latin-800-italic.woff2) format("woff2")}
+  @font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(newsreader-latin-400-italic.woff2) format("woff2")}
+  [data-skin=inconfidentes]{
+    --i-bg:#F3F0EA; --i-panel:#FFFFFF; --i-ink:#111111; --i-mute:#5E5E5E; --i-red:#E10600; --i-redtext:#C00500; --i-redfill:#E10600; --i-redondark:#FF4B40; --i-blue:#0A3FA8; --i-line:#DAD6CC; --i-chip:#E4E0D6;
+    --i-tit:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --i-ui:Inter,system-ui,sans-serif; --i-ref:Newsreader,Georgia,serif;
+  }
+  @media (prefers-color-scheme: dark){ [data-skin=inconfidentes]:not([data-theme=light]){
+    --i-bg:#0E0E0E; --i-panel:#171717; --i-ink:#F3F0EA; --i-mute:#A8A8A8; --i-red:#FF2A1F; --i-redtext:#FF4B40; --i-redfill:#D41A0F; --i-redondark:#FF4B40; --i-blue:#6C93EE; --i-line:#2C2C2C; --i-chip:#262626; } }
+  [data-skin=inconfidentes][data-theme=dark]{
+    --i-bg:#0E0E0E; --i-panel:#171717; --i-ink:#F3F0EA; --i-mute:#A8A8A8; --i-red:#FF2A1F; --i-redtext:#FF4B40; --i-redfill:#D41A0F; --i-redondark:#FF4B40; --i-blue:#6C93EE; --i-line:#2C2C2C; --i-chip:#262626; }
+  [data-skin=inconfidentes]{
+    --sans:var(--i-ui); --serif:var(--i-ref);
+    --paper:var(--i-bg); --paper2:var(--i-panel); --card1:var(--i-panel); --card2:var(--i-panel); --sheet1:var(--i-bg); --sheet2:var(--i-bg); --tabbg:var(--i-bg);
+    --ink:var(--i-ink); --ink2:var(--i-mute); --rule:var(--i-line); --ph:var(--i-mute); --deco:var(--i-redtext); --accent:var(--i-redtext); --winetext:var(--i-redtext);
+    --gold:var(--i-red); --gold2:var(--i-red); --track:var(--i-line); --staroff:var(--i-line); --onink:var(--i-bg); --leather:#000; --leather2:#000;
+    --shadow:none; --grain:none;
+  }
+  [data-skin=inconfidentes] *{border-radius:0!important}
+  [data-skin=inconfidentes] body{background:var(--i-bg)!important;font-family:var(--i-ui);font-size:16px;color:var(--i-ink)}
+  [data-skin=inconfidentes] ::selection{background:var(--i-red);color:#fff}
+  [data-skin=inconfidentes] :focus-visible{outline:2px solid var(--i-red);outline-offset:3px}
+  [data-skin=inconfidentes] .candle,[data-skin=inconfidentes] .crest svg{display:none}
+  [data-skin=inconfidentes] h1,[data-skin=inconfidentes] h2,[data-skin=inconfidentes] h3,[data-skin=inconfidentes] .sec-head,[data-skin=inconfidentes] .section-title,[data-skin=inconfidentes] .sheet-head h2{
+    font-family:var(--i-tit)!important;font-style:italic!important;font-weight:800!important;text-transform:uppercase;letter-spacing:0!important;line-height:.95}
+
+  /* topo: saudação, triângulo do clube e faixa preta inclinada */
+  [data-skin=inconfidentes] .topbar .greet{font:italic 700 1.05rem var(--i-tit);text-transform:uppercase;letter-spacing:.02em;color:var(--i-redtext)}
+  [data-skin=inconfidentes] .topbar .gear{background:var(--i-panel);border:1px solid var(--i-line);color:var(--i-ink)}
+  [data-skin=inconfidentes] .av{background:#000;color:#fff}
+  [data-skin=inconfidentes] .crest{color:var(--i-ink);font:italic 1rem var(--i-ref);margin-top:18px}
+  [data-skin=inconfidentes] .crest::before{content:"";width:16px;height:14px;background:var(--i-red);clip-path:polygon(50% 0,100% 100%,0 100%);flex:none}
+  [data-skin=inconfidentes] .crest::after{background:repeating-linear-gradient(115deg,var(--i-red) 0 4px,transparent 4px 9px);height:8px;max-width:90px;opacity:1}
+  [data-skin=inconfidentes] .hero-head{position:relative;display:block;margin-top:10px}
+  [data-skin=inconfidentes] .hero-head::after{content:"";position:absolute;right:-20px;top:-34px;width:150px;height:120px;pointer-events:none;opacity:.85;
+    background:radial-gradient(var(--i-red) 28%,transparent 30%) 0 0/13px 13px;-webkit-mask:linear-gradient(225deg,#000,transparent 75%);mask:linear-gradient(225deg,#000,transparent 75%)}
+  [data-skin=inconfidentes] .hero-head .txt{position:relative;z-index:1}
+  [data-skin=inconfidentes] .hero-head h1{display:inline-block;background:#000;color:#fff!important;padding:12px 26px 9px 16px;transform:skewX(-8deg);border-bottom:4px solid var(--i-red);font-size:clamp(2.4rem,11vw,3.3rem)}
+  [data-skin=inconfidentes] .hero-head h1 em{color:var(--i-redondark);font-style:italic}
+  [data-skin=inconfidentes] .hero-head p{font:italic 1.1rem var(--i-ref);color:var(--i-mute);margin-top:12px}
+
+  /* cartões brancos com fio e acento vermelho */
+  [data-skin=inconfidentes] .now-card,[data-skin=inconfidentes] .tile,[data-skin=inconfidentes] .stat,[data-skin=inconfidentes] .note,[data-skin=inconfidentes] .pl,[data-skin=inconfidentes] .quotes .q{
+    background:var(--i-panel)!important;border:1px solid var(--i-line)!important;box-shadow:none!important}
+  [data-skin=inconfidentes] .now-card::before{content:"";position:absolute;inset:auto auto 0 0;width:70px;height:8px;border:none;opacity:1;background:repeating-linear-gradient(115deg,var(--i-red) 0 5px,transparent 5px 10px)}
+  [data-skin=inconfidentes] .now-card .k{font:italic 700 .95rem var(--i-tit);text-transform:uppercase;color:var(--i-redtext);letter-spacing:.02em}
+  [data-skin=inconfidentes] .now-card h2{font-size:1.75rem}
+  [data-skin=inconfidentes] .now-card .s{font:italic 1rem var(--i-ref);color:var(--i-mute)}
+  [data-skin=inconfidentes] .now-clock{font:italic 800 3rem var(--i-tit);color:var(--i-ink)}
+  [data-skin=inconfidentes] .bar,[data-skin=inconfidentes] .progress{height:6px;background:var(--i-line)}
+  [data-skin=inconfidentes] .bar i,[data-skin=inconfidentes] .progress i{background:var(--i-red)!important}
+  [data-skin=inconfidentes] .tile{border-top:4px solid var(--i-red)!important}
+  [data-skin=inconfidentes] .tile b,[data-skin=inconfidentes] .stat b{font:italic 800 2.3rem var(--i-tit);color:var(--i-ink)}
+  [data-skin=inconfidentes] .tile span,[data-skin=inconfidentes] .stat span{font:500 .82rem var(--i-ui);color:var(--i-mute);font-style:normal}
+  [data-skin=inconfidentes] .tile.wine{background:#000!important;border-color:#000!important;border-bottom:4px solid var(--i-red)!important;border-top-color:#000!important}
+  [data-skin=inconfidentes] .tile.wine b{color:#fff} [data-skin=inconfidentes] .tile.wine span{color:#bdbdbd}
+  [data-skin=inconfidentes] .tile.wine::after{display:none}
+  [data-skin=inconfidentes] .mini-label2,[data-skin=inconfidentes] .caps,[data-skin=inconfidentes] .mini-label{font:italic 700 .95rem var(--i-tit);text-transform:uppercase;letter-spacing:.02em;color:var(--i-ink)}
+
+  /* botões: vermelho com canto cortado; secundários em preto/fio */
+  [data-skin=inconfidentes] .cta,[data-skin=inconfidentes] .btn.primary,[data-skin=inconfidentes] .btn.gold,[data-skin=inconfidentes] .pill.dark{
+    background:var(--i-redfill)!important;color:#fff!important;border:0!important;box-shadow:none!important;font:600 15px var(--i-ui)!important;font-style:normal!important;
+    clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:28px!important}
+  [data-skin=inconfidentes] .cta::after{display:none}
+  [data-skin=inconfidentes] .btn.gold{background:#000!important}
+  [data-skin=inconfidentes] .ghost,[data-skin=inconfidentes] .btn,[data-skin=inconfidentes] .pill,[data-skin=inconfidentes] .close,[data-skin=inconfidentes] .linkbtn{
+    background:transparent!important;color:var(--i-ink)!important;border:1.5px solid var(--i-ink)!important;box-shadow:none!important;font:600 14px var(--i-ui)!important;font-style:normal!important}
+  [data-skin=inconfidentes] .btn.danger{color:var(--i-redtext)!important;border-color:var(--i-redtext)!important}
+  [data-skin=inconfidentes] .linkbtn{border:0!important;text-decoration:underline}
+  [data-skin=inconfidentes] .chip,[data-skin=inconfidentes] .seg button,[data-skin=inconfidentes] .viewtoggle button{
+    background:var(--i-chip)!important;color:var(--i-ink)!important;border:0!important;border-radius:999px!important;font:600 14px var(--i-ui)!important;font-style:normal!important}
+  [data-skin=inconfidentes] .chip.on,[data-skin=inconfidentes] .seg button.on,[data-skin=inconfidentes] .viewtoggle button.on{background:var(--i-redfill)!important;color:#fff!important}
+  [data-skin=inconfidentes] .viewtoggle{border:0;background:none;gap:4px}
+  [data-skin=inconfidentes] .sortsel{font:600 14px var(--i-ui);font-style:normal;color:var(--i-mute)}
+  [data-skin=inconfidentes] .search{border:0;border-bottom:2px solid var(--i-ink);background:none}
+  [data-skin=inconfidentes] .search input{font:16px var(--i-ui);font-style:normal}
+  [data-skin=inconfidentes] .search input::placeholder{font-style:normal}
+
+  /* títulos de seção com listras */
+  [data-skin=inconfidentes] .sec-head{justify-content:flex-start;font-size:2rem;color:var(--i-ink)}
+  [data-skin=inconfidentes] .sec-head::before{display:none!important}
+  [data-skin=inconfidentes] .sec-head::after{display:block!important;background:repeating-linear-gradient(115deg,var(--i-red) 0 5px,transparent 5px 11px)!important;height:12px;max-width:110px;transform:none;opacity:1}
+
+  /* estante: armário preto com prateleiras de fio vermelho */
+  [data-skin=inconfidentes] .shelf{background:#000;box-shadow:none;border:0;padding:18px 10px 22px}
+  [data-skin=inconfidentes] .shelf::before{display:none}
+  [data-skin=inconfidentes] .slot::after{background:#2a2a2a;border-top:3px solid var(--i-red);height:9px;box-shadow:none}
+  [data-skin=inconfidentes] .row-book{border-bottom:1px solid var(--i-line)}
+  [data-skin=inconfidentes] .row-book h3{font-size:1.4rem}
+  [data-skin=inconfidentes] .meta{font-family:var(--i-ui)}
+
+  /* barra de baixo preta, como a lateral do portal */
+  [data-skin=inconfidentes] .dock-inner{background:#000!important;border:0!important;border-radius:0!important;box-shadow:0 -1px 0 #222!important;backdrop-filter:none!important}
+  [data-skin=inconfidentes] .dock-inner::before{display:none}
+  [data-skin=inconfidentes] .dock button{color:#F3F0EA!important;font:600 .66rem var(--i-ui)!important;font-style:normal!important;text-transform:uppercase!important;letter-spacing:.06em!important}
+  [data-skin=inconfidentes] .dock button.on{color:var(--i-redondark)!important}
+  [data-skin=inconfidentes] .dock .scanbtn{background:var(--i-redfill)!important;border:0!important;color:#fff!important;border-radius:0!important;
+    clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0 50%);width:58px!important;height:54px!important;box-shadow:none!important}
+  [data-skin=inconfidentes] .nowbar{background:var(--i-panel)!important;border:1px solid var(--i-line);box-shadow:none}
+  [data-skin=inconfidentes] .nowbar button{background:var(--i-redfill);color:#fff;font:600 13px var(--i-ui)}
+  [data-skin=inconfidentes] .nowbar .tt small{font:italic 700 .8rem var(--i-tit);text-transform:uppercase;color:var(--i-redtext)}
+  [data-skin=inconfidentes] .nowbar .tt b{font:600 1rem var(--i-ui)}
+
+  /* painéis */
+  [data-skin=inconfidentes] .sheet{background:var(--i-bg)!important;border-top:4px solid var(--i-red)}
+  [data-skin=inconfidentes] .sheet::before{background:var(--i-line)}
+  [data-skin=inconfidentes] .sheet-head h2{font-size:1.9rem}
+  [data-skin=inconfidentes] .hero{background:#000!important;border-bottom:4px solid var(--i-red)}
+  [data-skin=inconfidentes] .hero::after{display:block;content:"";position:absolute;inset:auto auto 14px 16px;width:90px;height:10px;border:0;border-radius:0;background:repeating-linear-gradient(115deg,var(--i-red) 0 5px,transparent 5px 10px)}
+  [data-skin=inconfidentes] .hero .close,[data-skin=inconfidentes] .fav{background:#000!important;border:1.5px solid #fff!important;color:#fff!important}
+  [data-skin=inconfidentes] .hero-title h2{font-size:2.2rem}
+  [data-skin=inconfidentes] .hero-author{font:italic 1.1rem var(--i-ref);color:var(--i-mute)}
+  [data-skin=inconfidentes] .tabs{background:var(--i-bg)}
+  [data-skin=inconfidentes] .tabs button,[data-skin=inconfidentes] .tabs button.on{font:italic 700 1.05rem var(--i-tit)!important;text-transform:uppercase;color:var(--i-mute)!important;border-bottom:3px solid transparent!important}
+  [data-skin=inconfidentes] .tabs button.on{color:var(--i-ink)!important;border-bottom-color:var(--i-red)!important}
+  [data-skin=inconfidentes] .rf>label{font:500 .95rem var(--i-ui);font-style:normal;color:var(--i-mute)}
+  [data-skin=inconfidentes] .rf input,[data-skin=inconfidentes] .rf select,[data-skin=inconfidentes] .rf textarea{font:500 1rem var(--i-ui);font-style:normal}
+  [data-skin=inconfidentes] .ruled,[data-skin=inconfidentes] .prog-box,[data-skin=inconfidentes] .criteria{border-top:2px solid var(--i-ink)}
+  [data-skin=inconfidentes] .quotes .q{border-left:4px solid var(--i-red)!important}
+  [data-skin=inconfidentes] .quotes .q .body{font:italic 1.15rem var(--i-ref)}
+  [data-skin=inconfidentes] textarea.review{font:1.05rem/32px var(--i-ref);font-style:italic}
+  [data-skin=inconfidentes] .estimate,[data-skin=inconfidentes] .verdict-word,[data-skin=inconfidentes] .draw-pool,[data-skin=inconfidentes] .bigsub{font:italic 1.05rem var(--i-ref);color:var(--i-mute)}
+  [data-skin=inconfidentes] .hint,[data-skin=inconfidentes] .note{font:14px var(--i-ui);font-style:normal}
+  [data-skin=inconfidentes] .rate button.on,[data-skin=inconfidentes] .stars,[data-skin=inconfidentes] .hero-stars{color:var(--i-red)}
+  [data-skin=inconfidentes] .crit .dots button{border-color:var(--i-ink)}
+  [data-skin=inconfidentes] .crit .dots button.on{background:var(--i-red);border-color:var(--i-red)}
+  [data-skin=inconfidentes] .crit span{font:500 .95rem var(--i-ui);font-style:normal}
+  [data-skin=inconfidentes] .toast{background:#000!important;color:#fff!important;border-left:4px solid var(--i-redfill);font:600 14px var(--i-ui)!important;font-style:normal!important}
+  [data-skin=inconfidentes] .loanmark{background:var(--i-blue)}
+  [data-skin=inconfidentes] .cloth{color:#F3F0EA}
+  [data-skin=inconfidentes] .cloth::before{border-color:rgba(243,240,234,.6)}
+  [data-skin=inconfidentes] .slot .pbar i{background:var(--i-red)!important}
+  [data-skin=inconfidentes] .owner-add,[data-skin=inconfidentes] .owner-new{font:600 14px var(--i-ui)!important;font-style:normal!important}
 </style>
 </head>
 <body>
@@ -1339,7 +1474,7 @@
     <p class="hint" style="margin:8px 0 20px">Quem aparece em “De quem” na ficha do livro. Mudar um nome aqui atualiza todos os livros dessa pessoa.</p>
     <span class="caps mini-label" style="margin-top:0">Tema</span>
     <div class="seg" id="skinSeg" style="margin-bottom:16px">
-      <button type="button" data-v="biblioteca">Biblioteca</button><button type="button" data-v="win95">Windows 95</button>
+      <button type="button" data-v="biblioteca">Biblioteca</button><button type="button" data-v="inconfidentes">Inconfidentes</button><button type="button" data-v="win95">Windows 95</button>
     </div>
     <span class="caps mini-label" style="margin-top:0">Claro ou escuro</span>
     <div class="seg" id="themeSeg" style="margin-bottom:20px">
@@ -2933,9 +3068,11 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>applyT
 
 /* ============ Tema (skin) ============ */
 function applySkin(k){
-  if(k==='win95') document.documentElement.dataset.skin='win95'; else delete document.documentElement.dataset.skin;
+  if(k==='win95' || k==='inconfidentes') document.documentElement.dataset.skin=k; else delete document.documentElement.dataset.skin;
   $('#skinSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===(k||'biblioteca')));
-  if(k==='win95') document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#008080'); else applyTheme(theme);
+  if(k==='win95') document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#008080');
+  else if(k==='inconfidentes') document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#000000');
+  else applyTheme(theme);
 }
 let skin = LS.get('bib-skin','biblioteca'); applySkin(skin);
 $('#skinSeg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; skin=b.dataset.v; LS.set('bib-skin', skin); applySkin(skin); });
