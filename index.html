@@ -1590,6 +1590,12 @@
   .form-actions{flex-wrap:wrap} .form-actions>.btn{flex:1 1 auto;min-width:min(100%,9em)}
   [data-skin=y2k] #btnCoverPhoto{width:auto;max-width:90%;overflow:visible;white-space:nowrap}
   [data-skin=y2k] .cta,[data-skin=y2k] .btn,[data-skin=y2k] .ghost{height:auto!important;min-height:44px;white-space:normal;line-height:1.2;padding-top:10px;padding-bottom:10px}
+
+  .nudge{margin:16px 0 0;padding:14px;border:1px dashed var(--deco);border-radius:var(--r-lg,14px);background:var(--card1)}
+  .nudge p{margin:0 0 10px;font-size:.95rem;line-height:1.45;color:var(--ink)}
+  [data-skin=win95] .nudge{border:0;border-radius:0;background:#ffffe1;box-shadow:var(--raised);color:#000} [data-skin=win95] .nudge p{color:#000}
+  [data-skin=inconfidentes] .nudge{border:0;border-left:4px solid var(--i-red);border-radius:0;background:var(--i-panel)}
+  [data-skin=y2k] .nudge{border:1.5px solid var(--y-edge);border-radius:22px;background:linear-gradient(160deg,var(--y-glass),var(--y-glass2));backdrop-filter:blur(12px)}
 </style>
 </head>
 <body>
@@ -1964,6 +1970,7 @@
       <button type="button" data-v="auto">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button>
     </div>
     <div class="note" id="storageNote"></div>
+    <p class="hint" id="backupWhen" style="margin:10px 0 0"></p>
     <div class="stack" style="margin-top:18px">
       <button class="btn primary" id="btnExport">Baixar backup (.json)</button>
       <button class="btn" id="btnImport">Restaurar backup</button>
@@ -2415,8 +2422,10 @@ function bookDirty(){
   return bookSnapshot() !== bookBase;
 }
 
+let persistAsked = false;
 async function load(){
   [books, sessions, readers] = await Promise.all([DB.books.all(), DB.sessions.all(), DB.readers.all()]);
+  if(!persistAsked && books.length && navigator.storage && navigator.storage.persist){ persistAsked = true; navigator.storage.persisted().then(p=>p || navigator.storage.persist()).catch(()=>{}); }
   profile = readers.find(r=>r.me) || null;
   render(); renderNow();
 }
@@ -2981,7 +2990,7 @@ function renderHome(){
           <div class="s">${active.pausedAt ? 'pausado' : `começou na pág. ${active.pageFrom||0}`}${b.pages&&p?` · ${Math.round(p*100)}% lido`:''}</div>
         </div></div>
       <div class="row2"><button class="ghost" data-act="pause">${active.pausedAt?'Continuar':'Pausar'}</button><button class="cta" style="margin-top:0;flex:1.4" data-act="stop">Encerrar e anotar</button></div>
-      ${musicButton(b)}${bento}`;
+      ${musicButton(b)}${backupNudge()}${bento}`;
     return;
   }
   const lendo = books.filter(isReading).sort((a,c)=>(c.updatedAt||c.addedAt||'').localeCompare(a.updatedAt||a.addedAt||''));
@@ -2993,7 +3002,7 @@ function renderHome(){
           <div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div></div>
       <button class="cta" data-start="${esc(m.id)}">${p ? 'Voltar à leitura' : 'Começar a ler'}</button>
       ${lendo.length>1 ? `<div class="mini-label2">Na mesa de cabeceira</div><div class="mini-covers">${lendo.slice(1).map(x=>`<button data-start="${esc(x.id)}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div></button>`).join('')}</div>` : ''}
-      <div class="row2"><button class="ghost" data-act="pick">Escolher outro</button><button class="ghost" data-act="draw">Sortear um</button></div>${bento}`;
+      <div class="row2"><button class="ghost" data-act="pick">Escolher outro</button><button class="ghost" data-act="draw">Sortear um</button></div>${backupNudge()}${bento}`;
     return;
   }
   el.innerHTML = books.length
@@ -3006,6 +3015,8 @@ $('#readHome').addEventListener('click', e=>{
   const s = e.target.closest('[data-start]'); if(s) return openStart(s.dataset.start);
   const a = e.target.closest('[data-act]'); if(!a) return;
   const act = a.dataset.act;
+  if(act==='backup') doBackup();
+  if(act==='backup-later'){ LS.set('bib-backup-snooze', Date.now()+14*86400000); renderHome(); toast('Lembro de novo em duas semanas'); }
   if(act==='pause') togglePause();
   if(act==='music') playMusicFor(active && active.bookId);
   if(act==='music-add' && active){ const b = books.find(x=>x.id===active.bookId); if(b) openForm(b, null, { tab:'playlist' }); }
@@ -3845,7 +3856,7 @@ $('#btnSettings').addEventListener('click', async ()=>{
     const p = await navigator.storage.persisted() || await navigator.storage.persist();
     note += p ? '<br><br>Armazenamento protegido: o navegador não apaga esses dados sozinho.' : '<br><br>O navegador pode limpar os dados se faltar espaço. Instale o app na tela inicial e faça backups.';
   }
-  $('#storageNote').innerHTML = note; renderPeople(); openSheet('#settingsSheet');
+  $('#storageNote').innerHTML = note; $('#backupWhen').textContent = backupWhenText(); renderPeople(); openSheet('#settingsSheet');
 });
 function renderPeople(){
   $('#peopleList').innerHTML = (readers.length ? readers.map(r=>{
@@ -3877,10 +3888,31 @@ async function backupJSON(){
   for(const c of await DB.covers.all()){ if(c.blob) covers.push({ bookId:c.bookId, data: await blobToDataURL(c.blob) }); }
   return JSON.stringify({ app:'biblioteca-nanda', version:4, exportedAt:new Date().toISOString(), readers, books, sessions, covers }, null, 1);
 }
-$('#btnExport').addEventListener('click', async ()=>{
+async function doBackup(){
   download(`biblioteca-backup-${today()}.json`, await backupJSON(), 'application/json');
-  toast('Backup baixado');
-});
+  LS.set('bib-last-backup', new Date().toISOString()); LS.set('bib-backup-snooze', null);
+  toast('Backup baixado. Guarde o arquivo no Drive ou mande para você mesma.');
+  renderHome(); if($('#settingsSheet').classList.contains('open')) $('#backupWhen').textContent = backupWhenText();
+}
+$('#btnExport').addEventListener('click', doBackup);
+// lembrete de backup: os dados só existem neste aparelho
+function daysSince(iso){ return iso ? Math.floor((Date.now() - new Date(iso).getTime())/86400000) : null; }
+function backupWhenText(){
+  const d = daysSince(LS.get('bib-last-backup', null));
+  return d===null ? 'Você ainda não fez nenhum backup.' : d===0 ? 'Último backup: hoje.' : d===1 ? 'Último backup: ontem.' : `Último backup: há ${d} dias.`;
+}
+function backupDue(){
+  if(books.length < 5) return false;
+  const snooze = LS.get('bib-backup-snooze', null); if(snooze && Date.now() < snooze) return false;
+  const d = daysSince(LS.get('bib-last-backup', null));
+  return d===null || d>30;
+}
+function backupNudge(){
+  if(!backupDue()) return '';
+  const d = daysSince(LS.get('bib-last-backup', null));
+  return `<div class="nudge" role="status"><p><b>${d===null ? 'Que tal um backup?' : `Seu último backup foi há ${d} dias.`}</b> Seus ${books.length} livros estão só neste aparelho. Um arquivo de backup leva segundos e salva tudo se o celular quebrar ou o navegador limpar os dados.</p>
+    <div class="row2"><button class="cta" style="margin-top:0;flex:1.4" data-act="backup">Fazer backup</button><button class="ghost" data-act="backup-later">Depois</button></div></div>`;
+}
 $('#btnImport').addEventListener('click', ()=>$('#importFile').click());
 $('#importFile').addEventListener('change', async e=>{
   const f = e.target.files[0]; if(!f) return; e.target.value='';
