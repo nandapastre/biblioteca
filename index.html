@@ -615,6 +615,7 @@
     </div>
     <div class="cover-actions">
       <button type="button" class="pill dark" id="btnCoverPhoto">Foto da capa</button>
+      <button type="button" class="pill" id="btnCoverFind">Buscar capa</button>
       <button type="button" class="pill" id="btnCoverClear">Remover capa</button>
       <input type="file" accept="image/*" capture="environment" id="coverFile" class="hidden">
     </div>
@@ -942,13 +943,44 @@ async function fromOpenLibrary(isbn){
     publisher:(v.publishers||[])[0]?.name, year:(String(v.publish_date||'').match(/\d{4}/)||[''])[0],
     pages:v.number_of_pages, cover:v.cover && (v.cover.medium || v.cover.large) };
 }
+// Carrega a imagem para ver se ela existe; descarta erro, imagem minúscula e o "sem capa" cinza do Google (128x184).
+function probeImage(url, ms=7000){
+  return new Promise(res=>{
+    if(!url) return res(null);
+    const img = new Image(); let done = false;
+    const end = v => { if(done) return; done = true; clearTimeout(t); res(v); };
+    const t = setTimeout(()=>{ img.src = ''; end(null); }, ms);
+    img.onload = ()=>{ const w = img.naturalWidth, h = img.naturalHeight;
+      if(w<40 || h<40 || (/books\.google\./.test(url) && w===128 && h===184)) return end(null);
+      end(url); };
+    img.onerror = ()=>end(null);
+    img.referrerPolicy = 'no-referrer'; img.src = url;
+  });
+}
+async function findCover(isbn, known=[]){
+  const urls = [...new Set([
+    known[0],                                                    // a capa que veio da BrasilAPI
+    isbn && `https://books.google.com/books/content?vid=ISBN${isbn}&printsec=frontcover&img=1&zoom=1`,
+    ...known.slice(1),
+    isbn && `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`,
+  ].filter(Boolean).map(u=>String(u).replace(/^http:/,'https:')))];
+  const probes = urls.map(u=>probeImage(u));
+  for(const p of probes){ const ok = await p; if(ok) return ok; }
+  return '';
+}
+function isbn13(raw){
+  let s = ISBN.clean(raw);
+  if(s.length===10){ if(!ISBN.valid10(s)) return ''; s = ISBN.to13(s); }
+  return s.length===13 && ISBN.valid13(s) ? s : '';
+}
 async function lookupISBN(isbn){
   const results = await Promise.allSettled([fromBrasilAPI(isbn), fromGoogle(isbn), fromOpenLibrary(isbn)]);
   const ok = results.filter(r => r.status==='fulfilled').map(r => r.value);
-  if(!ok.length) return null;
+  const cover = await findCover(isbn, ok.map(o=>o.cover));
+  if(!ok.length) return cover ? { cover } : null;
   const pick = k => { for(const o of ok){ const v=o[k]; if(v && (!Array.isArray(v) || v.length)) return v; } return ''; };
   return { title:pick('title'), subtitle:pick('subtitle'), authors:pick('authors'), publisher:pick('publisher'),
-    year:pick('year'), pages:pick('pages'), genre:pick('genre'), cover:pick('cover'), synopsis:pick('synopsis') };
+    year:pick('year'), pages:pick('pages'), genre:pick('genre'), cover, synopsis:pick('synopsis') };
 }
 
 /* ============ Utilidades gerais ============ */
@@ -1408,8 +1440,12 @@ $('#btnAddPlaylist').addEventListener('click', ()=>{
   formState.playlists.push({ name:$('#plName').value.trim(), url });
   $('#plName').value=''; $('#plUrl').value=''; renderPlaylists();
 });
+function updateCoverActions(){
+  $('#btnCoverClear').classList.toggle('hidden', !formState.cover);
+  $('#btnCoverFind').classList.toggle('hidden', !!formState.cover || !isbn13(F('isbn').value));
+}
 function setCover(src){
-  formState.cover = src || '';
+  formState.cover = src || ''; updateCoverActions();
   $('#coverPreview').innerHTML = coverHTML({ title:F('title').value, authors:F('authors').value.split(','), cover:formState.cover });
 }
 function renderQuotes(){
@@ -1556,6 +1592,33 @@ $('#btnManualLog').addEventListener('click', async ()=>{
 });
 
 $('#btnCoverPhoto').addEventListener('click', ()=>$('#coverFile').click());
+// Buscar capa (e completar campos vazios) pelo ISBN da ficha
+let coverBusy = false;
+async function coverFromIsbn(manual){
+  const isbn = isbn13(F('isbn').value); if(!isbn || formState.cover || coverBusy) return;
+  if(navigator.onLine===false){ if(manual) toast('Sem internet agora'); return; }
+  const ctx = bookCtx, btn = $('#btnCoverFind'); coverBusy = true;
+  btn.disabled = true; btn.textContent = 'Buscando…';
+  try{
+    const data = F('title').value.trim() ? { cover: await findCover(isbn) } : await lookupISBN(isbn);
+    if(ctx!==bookCtx || !$('#bookSheet').classList.contains('open')) return;
+    if(data){
+      const fill = (k, v) => { if(v && !F(k).value.trim()) F(k).value = Array.isArray(v) ? v.join(', ') : v; };
+      fill('title', data.title); fill('subtitle', data.subtitle); fill('authors', data.authors); fill('publisher', data.publisher);
+      fill('year', data.year); fill('pages', data.pages); fill('genre', data.genre);
+      if(data.synopsis && !formState.synopsis) formState.synopsis = data.synopsis;
+      updateHero();
+    }
+    if(data && data.cover && !formState.cover){ setCover(data.cover); toast('Capa encontrada'); }
+    else if(manual) toast('Não achei capa para esse ISBN. Use Foto da capa.');
+  } finally {
+    coverBusy = false; btn.disabled = false; btn.textContent = 'Buscar capa'; updateCoverActions();
+  }
+}
+$('#btnCoverFind').addEventListener('click', ()=>coverFromIsbn(true));
+F('isbn').addEventListener('input', updateCoverActions);
+F('isbn').addEventListener('change', ()=>coverFromIsbn(false));
+
 $('#btnCoverClear').addEventListener('click', ()=>{
   const prev = formState.cover, ctx = bookCtx; if(!prev) return;
   setCover('');
@@ -2078,7 +2141,7 @@ async function handleISBN(raw){
   if(navigator.onLine !== false){ try{ data = await lookupISBN(isbn); }catch(e){} }
   closeSheet('#scanSheet');
   if(data && data.title){ openForm(null, Object.assign({ isbn }, data)); }
-  else { openForm(null, { isbn }); toast(navigator.onLine===false ? 'Sem internet: preencha à mão' : 'ISBN não encontrado: preencha à mão'); }
+  else { openForm(null, { isbn, cover:(data && data.cover) || '' }); toast(navigator.onLine===false ? 'Sem internet: preencha à mão' : 'ISBN não encontrado: preencha à mão'); }
 }
 $('#btnIsbn').addEventListener('click', ()=>{ const v=$('#isbnInput').value; if(v.trim()) handleISBN(v); });
 $('#isbnInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnIsbn').click(); } });
