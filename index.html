@@ -685,6 +685,148 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
   }
+
+  /* =================== COZY · biblioteca antiga à luz de vela =================== */
+  @font-face{font-family:"EB Garamond";font-weight:400;font-style:normal;font-display:swap;src:url(eb-garamond-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"EB Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(eb-garamond-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(eb-garamond-latin-400-italic.woff2) format("woff2")}
+  @font-face{font-family:"EB Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(eb-garamond-latin-500-italic.woff2) format("woff2")}
+
+  :root{
+    --sans: "EB Garamond", Garamond, Georgia, serif;   /* texto corrido também em serifa */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* claro: papel envelhecido */
+    --paper: oklch(92.5% 0.03 82);  --paper2: oklch(95.5% 0.022 82);
+    --card1: oklch(96% 0.022 84);   --card2: oklch(93.5% 0.03 80);
+    --sheet1: oklch(95% 0.024 82);  --sheet2: oklch(92.5% 0.03 80); --tabbg: oklch(94% 0.026 82);
+    --rule: oklch(80% 0.04 72);     --leather: oklch(36% 0.09 30); --leather2: oklch(27% 0.07 30);
+    --brass: oklch(74% 0.11 78);    --brass2: oklch(84% 0.1 85);
+    --deco: oklch(55% 0.09 70);     /* filetes dourados sobre papel claro */
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme=light]){
+    --paper: oklch(17% 0.02 48);    --paper2: oklch(22% 0.025 46);
+    --card1: oklch(24% 0.028 50);   --card2: oklch(21% 0.025 48);
+    --sheet1: oklch(21.5% 0.026 48); --sheet2: oklch(18% 0.022 48); --tabbg: oklch(20% 0.024 48);
+    --rule: oklch(36% 0.035 55);    --deco: oklch(70% 0.09 78);
+  } }
+  :root[data-theme=dark]{
+    --paper: oklch(17% 0.02 48);    --paper2: oklch(22% 0.025 46);
+    --card1: oklch(24% 0.028 50);   --card2: oklch(21% 0.025 48);
+    --sheet1: oklch(21.5% 0.026 48); --sheet2: oklch(18% 0.022 48); --tabbg: oklch(20% 0.024 48);
+    --rule: oklch(36% 0.035 55);    --deco: oklch(70% 0.09 78);
+  }
+
+  html,body{font-family:var(--sans);font-size:17px}
+  body{background:
+      var(--grain),
+      radial-gradient(70% 40% at 12% -4%, oklch(80% 0.13 70 / .22), transparent 70%),
+      radial-gradient(120% 80% at 50% 115%, var(--vignette), transparent 60%),
+      var(--paper);
+    background-size:180px 180px,auto,auto,auto;background-attachment:fixed}
+
+  /* ---- topo: ex-libris + saudação manuscrita ---- */
+  .topbar .greet{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--ink2)}
+  .topbar .gear{background:var(--card1);border-color:var(--rule)}
+  .crest{display:flex;align-items:center;gap:8px;margin-top:22px;color:var(--deco);font-family:var(--serif);font-style:italic;font-size:1rem}
+  .crest svg{width:22px;height:22px}
+  .crest::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--deco),transparent);opacity:.6}
+  .hero-head{display:flex;align-items:flex-end;gap:12px;margin-top:6px}
+  .hero-head .txt{flex:1;min-width:0}
+  .hero-head h1{font-size:clamp(2.5rem,10.5vw,3.2rem);line-height:.95}
+  .hero-head h1 em{color:var(--deco)}
+  .hero-head p{font-size:1.05rem}
+  .candle{width:44px;flex:none;margin-bottom:6px}
+  .candle .flame{transform-origin:50% 90%;animation:flicker 2.6s ease-in-out infinite}
+  .candle .halo{animation:halo 2.6s ease-in-out infinite}
+  @keyframes flicker{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(1.06,.95) rotate(2deg)}60%{transform:scale(.96,1.05) rotate(-2deg)}}
+  @keyframes halo{0%,100%{opacity:.55}50%{opacity:.85}}
+
+  /* ---- cartões de papel com filete duplo (ex-libris) ---- */
+  .now-card,.tile,.stat{background:var(--grain),linear-gradient(180deg,var(--card1),var(--card2));background-size:180px 180px,auto;border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow)}
+  .now-card{padding:16px;gap:16px}
+  .now-card::before{content:"";position:absolute;inset:5px;border:1px solid var(--deco);opacity:.45;border-radius:3px;pointer-events:none}
+  .now-card::after{display:none}
+  .now-card .k{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.98rem;letter-spacing:0;text-transform:none;color:var(--deco)}
+  .now-card h3{font-size:1.45rem}
+  .now-card .s{font-size:.95rem;font-style:italic}
+  .now-card .bk{width:68px}
+  .bar{height:4px;background:var(--track)}
+  .bar i{background:var(--deco)}
+  .now-clock{color:var(--deco)}
+
+  /* botão principal: couro vinho com costura e letras douradas */
+  .cta{border-radius:8px;padding:15px 18px;font-family:var(--serif);font-weight:600;font-size:1.2rem;letter-spacing:.01em;position:relative;
+    background:var(--grain),linear-gradient(180deg,var(--leather),var(--leather2));background-size:180px 180px,auto;color:oklch(86% 0.09 82);
+    box-shadow:inset 0 1px 0 oklch(60% 0.08 40 / .35),0 8px 18px -8px oklch(25% 0.06 30 / .7)}
+  .cta::after{content:"";position:absolute;inset:4px;border:1px dashed oklch(80% 0.09 80 / .55);border-radius:5px;pointer-events:none}
+  .cta svg{width:15px;height:15px}
+  .ghost{border-radius:8px;font-family:var(--serif);font-weight:500;font-size:1.08rem;background:var(--card1);border-color:var(--rule)}
+  .mini-label2{font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink2)}
+
+  /* fichas de catálogo */
+  .tile{padding:12px 14px 12px;border-top:3px solid var(--leather)}
+  .tile b{color:var(--deco);font-size:2.1rem}
+  .tile span{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ink2)}
+  .tile.wine{background:var(--grain),linear-gradient(170deg,var(--leather),var(--leather2));background-size:180px 180px,auto;border-color:transparent;border-top-color:var(--brass);position:relative}
+  .tile.wine::after{content:"";position:absolute;inset:4px;border:1px dashed oklch(80% 0.09 80 / .45);border-radius:3px;pointer-events:none}
+  .tile.wine b{color:oklch(88% 0.08 82)}
+
+  /* títulos de seção com florão */
+  .sec-head{justify-content:center;gap:12px;font-size:1.6rem;font-style:italic;font-weight:500;color:var(--ink)}
+  .sec-head::before,.sec-head::after{display:block!important;content:"";flex:1;height:10px;max-width:120px;opacity:.8;background:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 5h96M96 5c4-4 9-4 12-1-3 3-8 3-12 1zM86 5c1-3 4-4 6-3-1 2-4 3-6 3zM86 5c1 3 4 4 6 3-1-2-4-3-6-3z' fill='none' stroke='%23B8903F' stroke-width='1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:contain}
+  .sec-head::before{transform:scaleX(-1)}
+  .stat{border-radius:4px}
+  .stat b{font-size:1.55rem}
+  .stat span{font-family:var(--serif);font-style:italic;font-size:.9rem;letter-spacing:0;text-transform:none}
+
+  /* busca sublinhada e filtros como etiquetas */
+  .search{border:none;border-bottom:1px solid var(--deco);border-radius:0;background:none;padding:8px 2px}
+  .search input{font-family:var(--serif);font-size:1.15rem}
+  .search input::placeholder{font-style:italic}
+  .viewtoggle{border-radius:6px;border-color:var(--rule);background:var(--card1)}
+  .chip{font-family:var(--serif);font-size:1rem;font-weight:500;border-radius:4px;padding:5px 12px;background:var(--card1)}
+  .chip.on,.seg button.on,.viewtoggle button.on,.tabs button.on{background:var(--leather);border-color:var(--leather);color:oklch(90% 0.06 82)}
+  .sortsel{font-family:var(--serif);font-size:1rem;font-style:italic}
+
+  /* botões em geral */
+  .btn{border-radius:8px;font-family:var(--serif);font-size:1.1rem;font-weight:500}
+  .btn.gold,.pill.dark{background:var(--grain),linear-gradient(180deg,var(--brass2),var(--brass));background-size:180px 180px,auto;color:oklch(26% 0.05 55)}
+  .btn.primary{background:var(--grain),linear-gradient(180deg,var(--leather),var(--leather2));background-size:180px 180px,auto;border-color:var(--leather2);color:oklch(90% 0.07 82)}
+  .pill{border-radius:6px;font-family:var(--serif);font-size:1rem}
+  .seg button{border-radius:4px;font-family:var(--serif);font-size:1rem}
+
+  /* ---- barra de baixo: tira de couro costurada com botão de latão ---- */
+  .dock-inner{border-radius:16px!important;height:70px!important;
+    background:var(--grain),linear-gradient(180deg,oklch(31% 0.05 40),oklch(22% 0.04 38))!important;background-size:180px 180px,auto!important;
+    border:1px solid oklch(18% 0.03 40)!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+    box-shadow:inset 0 1px 0 oklch(55% 0.06 50 / .35),0 14px 30px -10px oklch(10% 0.02 40 / .6)!important}
+  .dock-inner::before{content:"";position:absolute;inset:5px;border:1px dashed oklch(78% 0.08 78 / .45);border-radius:11px;pointer-events:none}
+  .dock button{font-size:.78rem!important;font-family:var(--serif)!important;font-style:italic;gap:2px!important;color:oklch(84% 0.04 78)!important;letter-spacing:0!important;text-transform:none!important}
+  .dock button svg{width:20px!important;height:20px!important}
+  .dock button.on{color:oklch(86% 0.11 82)!important}
+  .dock .scanbtn{font-size:0!important;width:52px!important;height:52px!important;border:2px solid oklch(55% 0.08 70)!important;
+    background:radial-gradient(circle at 35% 30%,oklch(90% 0.08 88),oklch(74% 0.11 78) 55%,oklch(58% 0.1 70))!important;color:oklch(28% 0.05 55)!important}
+  .nowbar{border-radius:10px;background:var(--grain),var(--card1);background-size:180px 180px,auto}
+  .nowbar .tt small{font-family:var(--serif);font-style:italic;font-size:.8rem;letter-spacing:0;text-transform:none}
+  .nowbar button{border-radius:6px;font-family:var(--serif);font-size:.95rem;background:var(--leather);color:oklch(90% 0.06 82)}
+
+  /* ---- painéis como folhas de papel ---- */
+  .sheet{background:var(--grain),linear-gradient(180deg,var(--sheet1),var(--sheet2));background-size:180px 180px,auto;border-radius:18px 18px 0 0}
+  @media(min-width:700px){.sheet{border-radius:18px}}
+  .sheet::before{width:28px;height:4px;background:var(--deco);opacity:.5}
+  .sheet-head h2{font-style:italic;font-weight:500;font-size:1.6rem}
+  .hero{border-radius:18px 18px 0 0;background:var(--grain),radial-gradient(70% 90% at 50% 0%, oklch(78% 0.13 70 / .25), transparent 70%),linear-gradient(170deg,var(--leather),var(--leather2));background-size:180px 180px,auto,auto}
+  .hero::after{content:"";position:absolute;inset:8px 8px 0;border:1px solid oklch(80% 0.09 80 / .4);border-bottom:none;border-radius:12px 12px 0 0;pointer-events:none}
+  .tabs{gap:0;padding:0 10px;background:transparent}
+  .tabs button,.tabs button.on{border:none;border-radius:0;background:none!important;font-family:var(--serif);font-size:1.05rem;padding:12px 10px 10px;border-bottom:2px solid transparent;color:var(--ink2)}
+  .tabs button.on{color:var(--ink)!important;border-bottom-color:var(--deco);font-style:italic}
+  .rf>label{font-size:1.15rem}
+  .rf input,.rf select,.rf textarea{font-family:var(--serif);font-size:1.1rem;font-weight:500}
+  .toast{font-family:var(--serif);font-size:1.05rem;font-style:italic;border-radius:8px;background:var(--leather);color:oklch(90% 0.06 82)}
+  .note{font-family:var(--serif);background:var(--grain),var(--card1);background-size:180px 180px,auto;border-radius:6px}
+  .hint{font-family:var(--serif);font-size:.98rem}
+  .caps,.mini-label{font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -713,9 +855,21 @@
     <button class="gear" id="btnSettings" aria-label="Dados e backup"><svg><use href="#i-gear"/></svg></button>
     <button class="avatar-btn" id="btnProfile" aria-label="Perfil"></button>
   </header>
+  <div class="crest" aria-hidden="true"><svg viewBox="0 0 120 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 84h92M20 84V72h70v12M28 68v-11h58v11M24 54v-10h52v10"/><path d="M60 30c-6-6-14-7-20-6v12c6-1 14 0 20 6 6-6 14-7 20-6V24c-6-1-14 0-20 6zM60 30v12"/></svg><span>Ex libris</span></div>
   <div class="hero-head">
-    <h1>Hora da <em>leitura</em></h1>
-    <p id="byName">sua biblioteca</p>
+    <div class="txt">
+      <h1>Hora da <em>leitura</em></h1>
+      <p id="byName">sua biblioteca</p>
+    </div>
+    <svg class="candle" viewBox="0 0 44 80" aria-hidden="true">
+      <circle class="halo" cx="22" cy="18" r="18" fill="oklch(85% 0.14 75 / .35)"/>
+      <path class="flame" d="M22 4c5 7 7 11 7 15a7 7 0 0 1-14 0c0-4 2-8 7-15z" fill="oklch(85% 0.15 75)"/>
+      <path class="flame" d="M22 12c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z" fill="oklch(97% 0.05 90)"/>
+      <path d="M22 26v5" stroke="oklch(30% 0.02 50)" stroke-width="1.5"/>
+      <rect x="14" y="31" width="16" height="36" rx="2" fill="oklch(93% 0.03 85)"/>
+      <path d="M14 36c3 2 4 0 6 3s4-1 6 1 3 0 4 1v-9H14z" fill="oklch(98% 0.02 85)"/>
+      <path d="M6 68h32l-3 6H9z" fill="oklch(70% 0.1 75)"/><path d="M38 70c4 0 5 4 1 5" fill="none" stroke="oklch(70% 0.1 75)" stroke-width="2"/>
+    </svg>
   </div>
 
   <section class="reading" id="readHome"></section>
@@ -1672,11 +1826,11 @@ function homeStats(){
     readYear: books.filter(b=>b.status==='lido' && b.finished && b.finished>=yFrom).length, year: now.getFullYear(), streak };
 }
 function renderHome(){
-  $('#greet').textContent = `${greeting()}${firstName() ? ', '+firstName() : ''}`;
+  $('#greet').textContent = `${greeting()}${firstName() ? ', '+firstName() : ''}.`;
   const el = $('#readHome');
   const st = homeStats();
   const bento = books.length ? `<div class="bento">
-      <div class="tile"><b>${st.minutes ? fmtDur(st.minutes) : '0h'}</b><span>lidas este mês</span></div>
+      <div class="tile"><b>${st.minutes ? fmtDur(st.minutes) : '0h'}</b><span>de leitura este mês</span></div>
       <div class="tile wine"><b>${st.readYear}</b><span>livro${st.readYear===1?'':'s'} lido${st.readYear===1?'':'s'} em ${st.year}</span></div>
       <div class="tile"><b>${st.pages}</b><span>páginas este mês</span></div>
       <div class="tile"><b>${st.streak}</b><span>${st.streak===1?'dia seguido':'dias seguidos'} lendo</span></div>
@@ -1697,18 +1851,18 @@ function renderHome(){
     const m = lendo[0], p = progressOf(m), pc = pace(m.id), left = (+m.pages||0) - (+m.currentPage||0);
     const sub = m.pages ? (p ? `${Math.round(p*100)}%${pc && left>0 ? ` · faltam ~${fmtDur(left*pc)}` : ` · pág. ${m.currentPage} de ${m.pages}`}` : `${m.pages} páginas`) : ((m.authors||[])[0]||'');
     el.innerHTML = `<div class="now-card" data-start="${esc(m.id)}" style="cursor:pointer"><div class="bk">${coverHTML(m)}</div>
-        <div class="meta2"><div class="k">Continue de onde parou</div><h3>${esc(m.title)}</h3><div class="s">${esc(sub)}</div>
+        <div class="meta2"><div class="k">Onde você parou</div><h3>${esc(m.title)}</h3><div class="s">${esc(sub)}</div>
           <div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div></div>
-      <button class="cta" data-start="${esc(m.id)}"><svg><use href="#i-play"/></svg>Começar a ler</button>
-      ${lendo.length>1 ? `<div class="mini-label2">Também lendo</div><div class="mini-covers">${lendo.slice(1).map(x=>`<button data-start="${esc(x.id)}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div></button>`).join('')}</div>` : ''}
-      <div class="row2"><button class="ghost" data-act="pick">Escolher outro</button><button class="ghost" data-act="draw">Sortear</button></div>${bento}`;
+      <button class="cta" data-start="${esc(m.id)}">${p ? 'Voltar à leitura' : 'Começar a ler'}</button>
+      ${lendo.length>1 ? `<div class="mini-label2">Na mesa de cabeceira</div><div class="mini-covers">${lendo.slice(1).map(x=>`<button data-start="${esc(x.id)}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div></button>`).join('')}</div>` : ''}
+      <div class="row2"><button class="ghost" data-act="pick">Escolher outro</button><button class="ghost" data-act="draw">Sortear um</button></div>${bento}`;
     return;
   }
   el.innerHTML = books.length
-    ? `<div class="now-card"><div class="meta2"><div class="k">Nada em andamento</div><h3>Qual será o próximo?</h3><div class="s">Escolha um livro da estante ou deixe a sorte decidir.</div></div></div>
+    ? `<div class="now-card"><div class="meta2"><div class="k">Nenhum livro aberto</div><h3>Qual vai ser o próximo?</h3><div class="s">Escolha um livro da estante ou deixe a sorte decidir.</div></div></div>
        <div class="row2"><button class="cta" style="margin-top:0;flex:1.4" data-act="pick">Escolher livro</button><button class="ghost" data-act="draw">Sortear</button></div>${bento}`
     : `<div class="now-card"><div class="meta2"><div class="k">Sua estante está vazia</div><h3>Comece pelo primeiro livro</h3><div class="s">Aponte a câmera para o código de barras da contracapa e o resto a gente preenche.</div></div></div>
-       <button class="cta" data-act="add"><svg><use href="#i-add"/></svg>Adicionar livro</button>`;
+       <button class="cta" data-act="add">Adicionar o primeiro livro</button>`;
 }
 $('#readHome').addEventListener('click', e=>{
   const s = e.target.closest('[data-start]'); if(s) return openStart(s.dataset.start);
