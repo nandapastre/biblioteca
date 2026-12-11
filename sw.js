@@ -1,6 +1,6 @@
 // Guarda os arquivos do app para ele abrir mesmo sem internet.
 // Quando mudar algum arquivo, troque o número da versão abaixo.
-const CACHE = 'biblioteca-v9';
+const CACHE = 'biblioteca-v11';
 const FILES = ['./', 'index.html', 'html5-qrcode.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'cormorant-garamond-latin-500-normal.woff2', 'cormorant-garamond-latin-600-normal.woff2', 'cormorant-garamond-latin-700-normal.woff2', 'cormorant-garamond-latin-500-italic.woff2', 'raleway-latin-300-normal.woff2', 'raleway-latin-400-normal.woff2', 'raleway-latin-500-normal.woff2', 'raleway-latin-600-normal.woff2', 'special-elite-latin-400-normal.woff2', 'inter-latin-400-normal.woff2', 'eb-garamond-latin-400-normal.woff2', 'eb-garamond-latin-500-normal.woff2', 'eb-garamond-latin-400-italic.woff2', 'eb-garamond-latin-500-italic.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2', 'courier-prime-latin-400-normal.woff2', 'courier-prime-latin-700-normal.woff2'];
 
 self.addEventListener('install', e => {
