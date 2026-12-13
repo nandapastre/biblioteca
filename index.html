@@ -1755,7 +1755,9 @@
   :root:not([data-skin])[data-theme=light] .bookcase::before{display:none}
   :root:not([data-skin]) .bookcase{box-shadow:inset 0 0 0 1px oklch(30% 0.03 50 / .5),inset 0 0 30px oklch(0% 0 0 / .45)!important}
   /* avatares sem círculo de fundo */
-  .av:has(> img.avimg){background:none!important;box-shadow:none!important}
+  .av:has(> img.avimg){background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important}
+  .prof-preview:has(img.avimg){border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;width:132px;height:132px;background:none!important}
+  .avatar-btn:has(img.avimg){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   .av img.avimg{padding:0!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
   .avatar-btn:has(img.avimg){background:none!important;border:0!important;box-shadow:none!important}
   .av-opt:has(img.avimg){background:none!important;border:0!important;box-shadow:none!important;border-radius:16px!important;padding:6px}
