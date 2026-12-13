@@ -1708,6 +1708,81 @@
   :root:not([data-skin]) .av:has(> img.avimg){background:radial-gradient(circle at 50% 35%,oklch(93% 0.035 85),oklch(80% 0.05 75))}
   [data-skin=win95] .av:has(> img.avimg){background:#008080}
   [data-skin=inconfidentes] .av:has(> img.avimg){background:#F3F0EA;box-shadow:inset 0 0 0 2px #111}
+
+  /* =================== SIMPLIFICAÇÃO (dez/2026): menos caixas, uma ação principal =================== */
+  .crest{display:none!important}
+  :root:not([data-skin]) .hero-head::after{display:none}
+  .hero-head{margin-bottom:20px}
+  /* um estilo de cartão para tudo: borda fina, uma sombra */
+  :root:not([data-skin]) .now-card,:root:not([data-skin]) .card2{border:1px solid var(--rule)!important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06)!important}
+  :root:not([data-skin]) .now-card{background:var(--card1)!important;background-image:none!important}
+  :root:not([data-skin]) .now-card::before,:root:not([data-skin]) .now-card::after{display:none!important}
+  .card2{background:var(--card1);border:1px solid var(--rule);border-radius:var(--r-lg,18px);padding:16px;margin-top:16px}
+  .c2-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .c2-head h2{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin:0;letter-spacing:0;text-transform:none}
+  .c2-streak{display:inline-flex;align-items:center;gap:4px;font-size:.9rem;color:var(--ink2)}
+  .c2-streak .ic-flame{width:15px;height:15px;color:oklch(64% 0.16 48)}
+  .today-card .goal-row{max-width:none;margin:0}
+  .today-card .goal-txt{max-width:none;margin:8px 0 0;font-size:.92rem;color:var(--ink2)}
+  .goal-edit{min-height:auto!important;min-width:auto!important;padding:10px 2px!important;margin:-10px 0!important}
+  .today-card .week{margin-top:12px;padding-top:12px}
+  .month-card .nums{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:0}
+  .month-card .nums div{padding:0 10px;border-left:1px solid var(--rule)} .month-card .nums div:first-child{border-left:0;padding-left:0}
+  .month-card dd{margin:0;font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1;color:var(--ink);order:-1}
+  .month-card dt{font-size:.8rem;color:var(--ink2)} .month-card .nums div{display:flex;flex-direction:column}
+  .chal{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+  .chal-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.92rem;color:var(--ink2)} .chal-t b{color:var(--ink)}
+  .chal .bar{display:block;margin-top:8px}
+  .link{border:0;background:none;padding:10px 2px;margin:-10px 0;color:var(--accent);font:600 .9rem var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .sec-links{display:flex;gap:8px;align-items:center;margin:14px 0 0;color:var(--ink2)}
+  .mini-label2{margin-top:22px}
+  .bento{display:none}
+  .nudge{display:flex;align-items:center;gap:6px;margin:16px 0 0;padding:6px 6px 6px 14px;border:1px solid var(--rule)!important;border-radius:999px!important;background:var(--card1)!important;box-shadow:none!important}
+  .nudge p{margin:0;flex:1;font-size:.9rem;color:var(--ink2)}
+  .nudge-x{width:44px;height:44px;flex:none;border:0;background:none;color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .nudge-x svg{width:16px;height:16px}
+  /* estante: sem a fileira de números; seções como rótulo simples */
+  #pageShelf .stats{display:none}
+  .shelf-sec{background:none!important;border:0!important;border-radius:0!important;padding:0 2px!important;margin:26px 0 0!important;box-shadow:none!important;justify-content:flex-start;gap:8px;font:600 .78rem var(--sans)!important;letter-spacing:.14em!important;color:var(--ink2)!important;text-transform:uppercase}
+  .shelf-sec b{min-width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink2)!important;font-weight:500;letter-spacing:0}
+  .shelf-sec b::before{content:"· "}
+  .shelf-sec:first-of-type{margin-top:18px!important}
+  .shelf-legend{margin-top:14px;font-style:normal!important;font-size:.82rem!important}
+  /* Biblioteca claro: fundo de madeira clara em vez de preto; luzinhas só no escuro */
+  @media (prefers-color-scheme: light){ :root:not([data-skin]):not([data-theme=dark]) .bookcase{--back1:oklch(50% 0.06 55);--back2:oklch(40% 0.06 50);--board:oklch(32% 0.05 45);--board2:oklch(25% 0.04 40)}
+    :root:not([data-skin]):not([data-theme=dark]) .bookcase::before{display:none} }
+  :root:not([data-skin])[data-theme=light] .bookcase{--back1:oklch(50% 0.06 55);--back2:oklch(40% 0.06 50);--board:oklch(32% 0.05 45);--board2:oklch(25% 0.04 40)}
+  :root:not([data-skin])[data-theme=light] .bookcase::before{display:none}
+  :root:not([data-skin]) .bookcase{box-shadow:inset 0 0 0 1px oklch(30% 0.03 50 / .5),inset 0 0 30px oklch(0% 0 0 / .45)!important}
+  /* avatares sem círculo de fundo */
+  .av:has(> img.avimg){background:none!important;box-shadow:none!important}
+  .av img.avimg{padding:0!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+  .avatar-btn:has(img.avimg){background:none!important;border:0!important;box-shadow:none!important}
+  .av-opt:has(img.avimg){background:none!important;border:0!important;box-shadow:none!important;border-radius:16px!important;padding:6px}
+  .av-opt:has(img.avimg) .av{background:none!important;border-radius:0!important;box-shadow:none!important}
+  .av-opt.on:has(img.avimg){box-shadow:0 0 0 2px var(--accent)!important;background:color-mix(in oklch, var(--accent) 10%, transparent)!important}
+  [data-skin=y2k] .av-opt:has(img.avimg),[data-skin=y2k] .av-opt:has(img.avimg) .av{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+  [data-skin=y2k] .av-opt.on:has(img.avimg){box-shadow:0 0 0 2px var(--y-pinkfill)!important}
+  .chal-t .link{white-space:nowrap}
+  .link,.goal-edit{padding:12px 2px!important;margin:-12px 0!important;min-height:44px!important;display:inline-flex;align-items:center}
+  :root:not([data-skin]) .goal-row em{color:var(--ink)!important}
+  [data-skin=win95] .av-opt.on:has(img.avimg){border-radius:0!important;box-shadow:0 0 0 2px #000080!important}
+  [data-skin=inconfidentes] .av-opt.on:has(img.avimg){border-radius:0!important;box-shadow:0 0 0 3px var(--i-redfill)!important}
+  /* outros temas: cartões novos */
+  [data-skin=win95] .card2{border-radius:0;background:var(--w-gray,#c0c0c0);box-shadow:var(--raised);border:0;color:#000}
+  [data-skin=win95] .c2-head h2{font:bold 16px var(--sans)} [data-skin=win95] .month-card dd{font:bold 22px var(--sans);color:#000}
+  [data-skin=win95] .month-card dt,[data-skin=win95] .chal-t,[data-skin=win95] .c2-streak,[data-skin=win95] .today-card .goal-txt{color:#222!important}
+  [data-skin=win95] .nudge{border-radius:0!important;background:#ffffe1!important;box-shadow:var(--raised)!important;border:0!important} [data-skin=win95] .nudge p{color:#000}
+  [data-skin=win95] .link{color:#000080}
+  [data-skin=inconfidentes] .card2{border-radius:0;border:0;border-top:4px solid var(--i-redfill);background:var(--i-panel,#fff)}
+  [data-skin=inconfidentes] .c2-head h2{font:italic 800 1.5rem var(--i-tit);text-transform:uppercase}
+  [data-skin=inconfidentes] .month-card dd{font:italic 800 2rem var(--i-tit)}
+  [data-skin=inconfidentes] .nudge{border-radius:0!important;border:0!important;border-left:4px solid var(--i-redfill)!important}
+  [data-skin=inconfidentes] .link{color:var(--i-redtext)}
+  [data-skin=y2k] .card2{border-radius:24px;border:1.5px solid var(--y-edge);background:linear-gradient(160deg,var(--y-glass),var(--y-glass2));backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 oklch(100% 0 0 / .8),var(--shadow)}
+  [data-skin=y2k] .c2-head h2{font:700 1.3rem var(--y-tit)} [data-skin=y2k] .month-card dd{font:700 1.8rem var(--y-tit)}
+  [data-skin=y2k] .link{color:var(--y-pinktext)}
+  [data-skin=y2k] .nudge{background:linear-gradient(160deg,var(--y-glass),var(--y-glass2))!important;border:1.5px solid var(--y-edge)!important}
 </style>
 </head>
 <body>
@@ -2633,8 +2708,8 @@ function render(){
     $('#list').innerHTML = sections(list).map(([label, g], si)=>
       (label ? `<h3 class="shelf-sec"><span>${label}</span><b aria-label="${g.length} livros">${g.length}</b></h3>` : '') +
       `<div class="shelf bookcase">` + withDecor(g, si, spineHTML) + `</div>`).join('') + `
-      <div class="shelf-legend"><span><i class="lg-mark"></i>fita: lendo agora</span><span><i class="lg-loan"></i>faixa: emprestado</span>${books.some(isDigital)?'<span><i class="lg-dig">e</i>lombada lisa: e-book ou áudio</span>':''}</div>
-      <p class="shelf-tip">Toque num livro para abrir a ficha.</p>`;
+      <div class="shelf-legend"><span>Toque num livro para abrir.</span><span><i class="lg-mark"></i>lendo agora</span><span><i class="lg-loan"></i>emprestado</span>${books.some(isDigital)?'<span><i class="lg-dig">e</i>e-book ou áudio</span>':''}</div>
+`;
   } else if(view==='shelf'){
     $('#list').innerHTML = sections(list).map(([label, g])=>(label ? `<h3 class="shelf-sec"><span>${label}</span><b aria-label="${g.length} livros">${g.length}</b></h3>` : '') + `<div class="shelf">` + g.map(b=>{
       const p = progressOf(b);
@@ -2719,8 +2794,8 @@ const DECOR = [
 ];
 function withDecor(g, si, fn){
   let out = '', k = 0, step = 4 + (si % 3);
-  g.forEach((b,i)=>{ out += fn(b); if((i+1) % step === 0 && i < g.length-1) out += decorHTML(si*7 + k++); });
-  if(g.length < 4) out += decorHTML(si*7 + 3);
+  g.forEach(b=>{ out += fn(b); });
+  out += decorHTML(si*2 + 1);
   return out;
 }
 function decorHTML(n){ const d = DECOR[n % DECOR.length]; const w = [44,26,30,64,36,46][n % DECOR.length]; return `<span class="decor" aria-hidden="true" style="--dw:${w}px">${d}</span>`; }
@@ -3137,11 +3212,12 @@ function weekHTML(){
 }
 function goalHTML(){
   const g = LS.get('bib-goal-min', 20), m = todayMinutes(), pct = Math.min(100, Math.round(m/g*100));
-  return `<section class="tile goal" aria-label="Meta de hoje">
-    <div class="goal-top"><span class="goal-ic">${ICO_TARGET}</span><b>Meta de hoje</b><button type="button" class="goal-edit" data-act="goal">Mudar</button></div>
-    <p class="goal-txt">${m>=g ? 'Meta cumprida. Que leitura boa!' : `Ler ${g} minutos`}</p>
-    <div class="goal-row"><span class="bar"><i style="width:${pct}%"></i></span><em>${m} / ${g} min</em></div>
-    ${TEA_ART}${weekHTML()}</section>`;
+  const st = homeStats().streak;
+  return `<section class="card2 today-card" aria-labelledby="hojeH">
+    <div class="c2-head"><h2 id="hojeH">Hoje</h2>${st ? `<span class="c2-streak">${ICO_FLAME}${st} ${st===1?'dia seguido':'dias seguidos'}</span>` : ''}</div>
+    <div class="goal-row"><span class="bar"><i style="width:${pct}%"></i></span><em>${m} de ${g} min</em></div>
+    <p class="goal-txt">${m>=g ? 'Meta do dia cumprida.' : `Meta: ${g} minutos por dia.`} <button type="button" class="goal-edit" data-act="goal">Mudar meta</button></p>
+    ${weekHTML()}</section>`;
 }
 function streakHTML(n){ return n ? `<div class="streak" aria-label="${n} ${n===1?'dia seguido':'dias seguidos'} lendo">${ICO_FLAME}<b>${n}</b><small>${n===1?'dia seguido':'dias seguidos'}</small></div>` : ''; }
 async function editGoal(){
@@ -3157,14 +3233,14 @@ function renderHome(){
   $('#greet').textContent = `${greeting()}${firstName() ? ', '+firstName() : ''}.`;
   const el = $('#readHome');
   const st = homeStats();
-  const bento = books.length ? `<div class="bento">
-      <div class="tile"><b>${st.minutes ? fmtDur(st.minutes) : '0h'}</b><span>de leitura este mês</span></div>
-      ${(()=>{ const gy = LS.get('bib-goal-year', null); return gy
-        ? `<button type="button" class="tile wine" data-act="challenge"><b>${st.readYear}<small>/${gy}</small></b><span>desafio de ${st.year}<span class="sr-only">, toque para mudar</span></span><span class="bar"><i style="width:${Math.min(100,Math.round(st.readYear/gy*100))}%"></i></span></button>`
-        : `<button type="button" class="tile wine" data-act="challenge"><b>${st.readYear}</b><span>livro${st.readYear===1?'':'s'} lido${st.readYear===1?'':'s'} em ${st.year}</span><span class="tile-hint">criar desafio</span></button>`; })()}
-      <div class="tile"><b>${st.pages}</b><span>páginas este mês</span></div>
-      <div class="tile"><b>${st.daysMonth}</b><span>${st.daysMonth===1?'dia':'dias'} com leitura este mês</span></div>
-    </div>` : '';
+  const gy = LS.get('bib-goal-year', null);
+  const bento = books.length ? `<section class="card2 month-card" aria-labelledby="mesH">
+      <div class="c2-head"><h2 id="mesH">Este mês</h2></div>
+      <dl class="nums"><div><dt>lendo</dt><dd>${st.minutes ? fmtDur(st.minutes) : '0h'}</dd></div><div><dt>páginas</dt><dd>${st.pages}</dd></div><div><dt>dias com leitura</dt><dd>${st.daysMonth}</dd></div></dl>
+      <div class="chal">${gy
+        ? `<div class="chal-t"><span>Desafio de ${st.year}: <b>${st.readYear} de ${gy}</b> livros</span><button type="button" class="link" data-act="challenge">Mudar</button></div><span class="bar"><i style="width:${Math.min(100,Math.round(st.readYear/gy*100))}%"></i></span>`
+        : `<div class="chal-t"><span><b>${st.readYear}</b> livro${st.readYear===1?'':'s'} lido${st.readYear===1?'':'s'} em ${st.year}</span><button type="button" class="link" data-act="challenge">Criar desafio</button></div>`}</div>
+    </section>` : '';
   const b = active && books.find(x=>x.id===active.bookId);
   if(b){
     const p = progressOf(b);
@@ -3187,10 +3263,9 @@ function renderHome(){
           <div class="au">${esc((m.authors||[])[0]||'')}</div>
           ${m.pages ? `<div class="pc-row"><span class="bar"><i style="width:${Math.round(p*100)}%"></i></span><em>${Math.round(p*100)}%</em></div>` : ''}
           <div class="s">${esc(left2)}</div></div>
-        ${streakHTML(st.streak)}
         <button class="play" data-start="${esc(m.id)}" aria-label="${p ? 'Voltar à leitura de' : 'Começar a ler'} ${esc(m.title)}">${ICO_PLAY}</button></div>
-      ${lendo.length>1 ? `<div class="mini-label2">Na mesa de cabeceira</div><div class="mini-covers">${lendo.slice(1).map(x=>`<button data-start="${esc(x.id)}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div></button>`).join('')}</div>` : ''}
-      <div class="row2"><button class="ghost" data-act="pick">Escolher outro</button><button class="ghost" data-act="draw">Sortear um</button></div>${goalHTML()}${backupNudge()}${bento}`;
+      ${lendo.length>1 ? `<div class="mini-label2">Também na mesa de cabeceira</div><div class="mini-covers">${lendo.slice(1).map(x=>`<button data-start="${esc(x.id)}" aria-label="${esc(x.title)}"><div class="bk">${coverHTML(x)}</div></button>`).join('')}</div>` : ''}
+      <p class="sec-links"><button type="button" class="link" data-act="pick">Escolher outro livro</button><span aria-hidden="true">·</span><button type="button" class="link" data-act="draw">Sortear um</button></p>${goalHTML()}${backupNudge()}${bento}`;
     return;
   }
   el.innerHTML = books.length
@@ -4100,8 +4175,7 @@ function backupDue(){
 function backupNudge(){
   if(!backupDue()) return '';
   const d = daysSince(LS.get('bib-last-backup', null));
-  return `<div class="nudge" role="status"><p><b>${d===null ? 'Que tal um backup?' : `Seu último backup foi há ${d} dias.`}</b> Seus ${books.length} livros estão só neste aparelho. Um arquivo de backup leva segundos e salva tudo se o celular quebrar ou o navegador limpar os dados.</p>
-    <div class="row2"><button class="cta" style="margin-top:0;flex:1.4" data-act="backup">Fazer backup</button><button class="ghost" data-act="backup-later">Depois</button></div></div>`;
+  return `<div class="nudge" role="status"><p>${d===null ? 'Seus livros estão só neste aparelho.' : `Último backup há ${d} dias.`} <button type="button" class="link" data-act="backup">Fazer backup</button></p><button type="button" class="nudge-x" data-act="backup-later" aria-label="Lembrar depois"><svg><use href="#i-x"/></svg></button></div>`;
 }
 $('#btnImport').addEventListener('click', ()=>$('#importFile').click());
 $('#importFile').addEventListener('change', async e=>{
